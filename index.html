@@ -498,7 +498,7 @@
                   />
                 </div>
                 <p class="mt-1 text-xs text-slate-600">
-                  Timer mundur <strong>120 menit</strong> tanpa tombol petunjuk.
+                  Timer mundur <strong>120 menit</strong>, <strong>paket soal berbeda</strong>, tanpa petunjuk.
                 </p>
               </label>
             </div>
@@ -815,7 +815,7 @@
               <h3 class="mt-3 text-base font-extrabold text-slate-900 group-hover:text-brand-700 transition">
                 Bagian I — Isian LKPD
               </h3>
-              <p class="mt-1 text-xs text-slate-600">
+              <p id="dashB1Desc" class="mt-1 text-xs text-slate-600">
                 10 rumpang dalam 2 studi kasus kontekstual (Kualitas Air Kolam &amp; Uji Terbang Drone).
               </p>
             </button>
@@ -849,7 +849,7 @@
               <h3 class="mt-3 text-base font-extrabold text-slate-900 group-hover:text-brand-700 transition">
                 Bagian III — Uraian HOTS
               </h3>
-              <p class="mt-1 text-xs text-slate-600">
+              <p id="dashB3Desc" class="mt-1 text-xs text-slate-600">
                 5 soal mendalam (Kekontinuan 2 Parameter, Asimtot &amp; Trigonometri, 8 Dalil, Garis Singgung &amp; Luas $\Delta$).
               </p>
             </button>
@@ -1005,233 +1005,8 @@
               </span>
             </div>
 
-            <!-- KARTU NARASI 1: LIMIT FUNGSI (No. 1-5) -->
-            <div class="mt-6 rounded-2xl border border-poli-200 bg-poli-50/40 p-4 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span class="px-3 py-1 rounded-lg bg-poli-600 text-white text-xs font-bold">
-                  Studi Kasus 1 (No. 1–5) &bull; Limit Fungsi: Pengelolaan Kualitas Air Kolam Budidaya
-                </span>
-                <span class="text-xs font-mono font-bold text-poli-900 tabular-nums">5 Soal &times; 2 Poin = 10 Poin</span>
-              </div>
-
-              <div class="text-sm sm:text-base text-slate-800 space-y-4 leading-relaxed">
-                <p>
-                  Sebuah tambak modern memantau tingkat keasaman dan kejernihan air secara otomatis. Pada tahap penyaringan awal, indeks kejernihan air $P(t)$ pada menit ke-$t$ dimodelkan oleh fungsi sepotong-potong:
-                </p>
-                <div class="bg-white p-3.5 rounded-xl border border-poli-200/80 text-sm overflow-x-auto shadow-sm">
-                  $$P(t) = \begin{cases} \dfrac{t^2 - 16}{t - 4}, & t \neq 4 \\ 3m - 1, & t = 4 \end{cases}$$
-                </div>
-
-                <!-- Soal 1 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-poli-50 text-poli-900 border border-poli-200 text-xs font-mono font-bold">
-                      Nomor 1 &bull; L1 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(1)" class="hint-btn text-xs font-bold text-poli-600 hover:text-poli-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Untuk memeriksa kestabilan kejernihan menjelang menit ke-$4$, pengelola menghitung limit fungsi aljabar dengan memfaktorkan pembilang sehingga diperoleh $\lim_{t \to 4} \dfrac{t^2 - 16}{t - 4} = \lim_{t \to 4} (t + 4) =$
-                    <input id="input-q1" type="text" inputmode="numeric" placeholder="Ketik angka" aria-label="Jawaban Nomor 1" oninput="handleBagian1Input(1, this.value)" class="lkpd-inline-input" />.
-                  </p>
-                  <div id="hint-1" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 1:</strong> Faktorkan pembilang $t^2 - 16 = (t - 4)(t + 4)$, sederhanakan faktor $(t - 4)$, lalu substitusikan $t = 4$ ke $(t + 4)$.
-                  </div>
-                </div>
-
-                <!-- Soal 2 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-poli-50 text-poli-900 border border-poli-200 text-xs font-mono font-bold">
-                      Nomor 2 &bull; L2 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(2)" class="hint-btn text-xs font-bold text-poli-600 hover:text-poli-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Agar sistem sensor tidak mendeteksi lonjakan sesaat (fungsi $P(t)$ harus kontinu di $t = 4$), maka nilai parameter $m$ yang harus diatur adalah
-                    <input id="input-q2" type="text" inputmode="numeric" placeholder="Ketik angka" aria-label="Jawaban Nomor 2" oninput="handleBagian1Input(2, this.value)" class="lkpd-inline-input" />.
-                  </p>
-                  <div id="hint-2" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 2:</strong> Syarat fungsi kontinu di $t = 4$ adalah $P(4) = \lim_{t \to 4} P(t)$, sehingga $3m - 1 = 8$.
-                  </div>
-                </div>
-
-                <!-- Soal 3 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-poli-50 text-poli-900 border border-poli-200 text-xs font-mono font-bold">
-                      Nomor 3 &bull; L2 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(3)" class="hint-btn text-xs font-bold text-poli-600 hover:text-poli-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Setelah pompa filtrasi utama aktif (untuk $t > 3$), kadar oksigen terlarut (dalam satuan skala sensor) dinyatakan oleh $K(t) = \dfrac{60t + 15}{2t - 6}$. Apabila pompa bekerja terus-menerus dalam jangka waktu sangat lama ($t \to \infty$), kadar oksigen akan stabil mendekati nilai batas $\lim_{t \to \infty} K(t) =$
-                    <input id="input-q3" type="text" inputmode="numeric" placeholder="Ketik angka" aria-label="Jawaban Nomor 3" oninput="handleBagian1Input(3, this.value)" class="lkpd-inline-input" /> (yang menjadi persamaan asimtot datar $y = 30$).
-                  </p>
-                  <div id="hint-3" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 3:</strong> Karena derajat pembilang dan penyebut sama ($t^1$), bagi koefisien pangkat tertinggi pembilang dengan penyebut: $\dfrac{60}{2}$.
-                  </div>
-                </div>
-
-                <!-- Soal 4 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-poli-50 text-poli-900 border border-poli-200 text-xs font-mono font-bold">
-                      Nomor 4 &bull; L1 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(4)" class="hint-btn text-xs font-bold text-poli-600 hover:text-poli-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Sementara itu, titik kritis lonjakan tak hingga pada kurva $y = K(t) = \dfrac{60t + 15}{2t - 6}$ terjadi pada asimtot tegak di garis $t =$
-                    <input id="input-q4" type="text" inputmode="numeric" placeholder="Ketik angka" aria-label="Jawaban Nomor 4" oninput="handleBagian1Input(4, this.value)" class="lkpd-inline-input" />.
-                  </p>
-                  <div id="hint-4" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 4:</strong> Asimtot tegak fungsi rasional diperoleh ketika penyebut bernilai nol (dan pembilang tak nol): $2t - 6 = 0$.
-                  </div>
-                </div>
-
-                <!-- Soal 5 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-poli-50 text-poli-900 border border-poli-200 text-xs font-mono font-bold">
-                      Nomor 5 &bull; L2 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(5)" class="hint-btn text-xs font-bold text-poli-600 hover:text-poli-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Terakhir, kestabilan gelombang permukaan air pada sudut osilasi sangat kecil $x \to 0$ (radian) dievaluasi melalui faktor $F = \lim_{x \to 0} \dfrac{\tan 9x - \sin 3x}{2x}$. Nilai faktor $F$ tersebut adalah
-                    <input id="input-q5" type="text" inputmode="numeric" placeholder="Ketik angka" aria-label="Jawaban Nomor 5" oninput="handleBagian1Input(5, this.value)" class="lkpd-inline-input" />.
-                  </p>
-                  <div id="hint-5" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 5:</strong> Pisahkan pecahan menjadi $\lim_{x \to 0} \dfrac{\tan 9x}{2x} - \lim_{x \to 0} \dfrac{\sin 3x}{2x} = \dfrac{9}{2} - \dfrac{3}{2}$.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- KARTU NARASI 2: TURUNAN FUNGSI ALJABAR (No. 6-10) -->
-            <div class="mt-6 rounded-2xl border border-matriks-200 bg-matriks-50/40 p-4 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span class="px-3 py-1 rounded-lg bg-matriks-700 text-white text-xs font-bold">
-                  Studi Kasus 2 (No. 6–10) &bull; Turunan Fungsi Aljabar: Uji Terbang Drone Pengantar Paket
-                </span>
-                <span class="text-xs font-mono font-bold text-matriks-900 tabular-nums">5 Soal &times; 2 Poin = 10 Poin</span>
-              </div>
-
-              <div class="text-sm sm:text-base text-slate-800 space-y-4 leading-relaxed">
-                <p>
-                  Sebuah tim riset menguji terbang <em>drone</em> logistik secara vertikal. Ketinggian <em>drone</em> $h(t)$ (dalam meter) pada detik ke-$t$ memenuhi persamaan:
-                </p>
-                <div class="bg-white p-3.5 rounded-xl border border-matriks-200/80 text-sm overflow-x-auto shadow-sm">
-                  $$h(t) = 2t^3 - 9t^2 + 12t + 5$$
-                </div>
-
-                <!-- Soal 6 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-matriks-50 text-matriks-900 border border-matriks-200 text-xs font-mono font-bold">
-                      Nomor 6 &bull; L1 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(6)" class="hint-btn text-xs font-bold text-matriks-700 hover:text-matriks-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Menggunakan dalil-dalil turunan dasar, rumus kecepatan vertikal sesaat $v(t) = h'(t)$ adalah
-                    <input id="input-q6" type="text" placeholder="Contoh: 6t^2-18t+12" aria-label="Jawaban Nomor 6" oninput="handleBagian1Input(6, this.value)" class="lkpd-inline-input !max-w-[14rem]" /> <span class="text-xs text-slate-500">(gunakan tanda <code>^</code> untuk pangkat, misal <code>t^2</code>)</span>.
-                  </p>
-                  <div id="hint-6" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 6:</strong> Turunkan tiap suku $h(t) = 2t^3 - 9t^2 + 12t + 5$ menggunakan dalil pangkat $\dfrac{d}{dt}(at^n) = a \cdot n \cdot t^{n-1}$.
-                  </div>
-                </div>
-
-                <!-- Soal 7 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-matriks-50 text-matriks-900 border border-matriks-200 text-xs font-mono font-bold">
-                      Nomor 7 &bull; L1 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(7)" class="hint-btn text-xs font-bold text-matriks-700 hover:text-matriks-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Berdasarkan rumus tersebut, besar kecepatan vertikal <em>drone</em> tepat pada detik ke-$3$ ($t = 3$) adalah $v(3) =$
-                    <input id="input-q7" type="text" inputmode="numeric" placeholder="Ketik angka" aria-label="Jawaban Nomor 7" oninput="handleBagian1Input(7, this.value)" class="lkpd-inline-input" /> $\text{m/s}$.
-                  </p>
-                  <div id="hint-7" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 7:</strong> Substitusikan $t = 3$ ke fungsi kecepatan $v(t) = 6t^2 - 18t + 12$.
-                  </div>
-                </div>
-
-                <!-- Soal 8 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-matriks-50 text-matriks-900 border border-matriks-200 text-xs font-mono font-bold">
-                      Nomor 8 &bull; L2 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(8)" class="hint-btn text-xs font-bold text-matriks-700 hover:text-matriks-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Pada sistem daya baterai, fungsi pemakaian energi dimodelkan oleh $D(x) = (3x - 5)^3$. Dengan menerapkan dalil aturan rantai untuk mencari $D'(x)$, laju perubahan energi saat $x = 2$, yakni $D'(2)$, bernilai
-                    <input id="input-q8" type="text" inputmode="numeric" placeholder="Ketik angka" aria-label="Jawaban Nomor 8" oninput="handleBagian1Input(8, this.value)" class="lkpd-inline-input" />.
-                  </p>
-                  <div id="hint-8" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 8:</strong> Gunakan aturan rantai: $D'(x) = 3(3x - 5)^2 \cdot \dfrac{d}{dx}(3x - 5) = 9(3x - 5)^2$, lalu substitusikan $x = 2$.
-                  </div>
-                </div>
-
-                <!-- Soal 9 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-matriks-50 text-matriks-900 border border-matriks-200 text-xs font-mono font-bold">
-                      Nomor 9 &bull; L2 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(9)" class="hint-btn text-xs font-bold text-matriks-700 hover:text-matriks-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Saat <em>drone</em> bermanuver mengikuti jalur parabolik $y = x^2 + 2x - 5$, kamera pemindai diarahkan menyinggung lintasan tepat di titik $Q(1, -2)$. Gradien garis singgung lintasan di titik $Q(1, -2)$ adalah $m_s = y'(1) =$
-                    <input id="input-q9" type="text" inputmode="numeric" placeholder="Ketik angka" aria-label="Jawaban Nomor 9" oninput="handleBagian1Input(9, this.value)" class="lkpd-inline-input" />.
-                  </p>
-                  <div id="hint-9" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 9:</strong> Cari turunan pertama $y' = 2x + 2$, kemudian substitusikan absis $x = 1$.
-                  </div>
-                </div>
-
-                <!-- Soal 10 -->
-                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-matriks-50 text-matriks-900 border border-matriks-200 text-xs font-mono font-bold">
-                      Nomor 10 &bull; L2 &bull; 2 Poin
-                    </span>
-                    <button type="button" onclick="toggleHint(10)" class="hint-btn text-xs font-bold text-matriks-700 hover:text-matriks-900 underline">
-                      Petunjuk (Hint)
-                    </button>
-                  </div>
-                  <p class="leading-loose">
-                    Untuk keperluan kalibrasi, dipancarkan sinar sensor tegak lurus lintasan sepanjang garis normal di titik $Q(1, -2)$, yang memiliki gradien $m_n =$
-                    <input id="input-q10" type="text" inputmode="text" placeholder="Contoh: -1/4" aria-label="Jawaban Nomor 10" oninput="handleBagian1Input(10, this.value)" class="lkpd-inline-input" /> <span class="text-xs text-slate-500">(boleh ditulis pecahan <code>-1/4</code> atau desimal <code>-0,25</code>)</span>.
-                  </p>
-                  <div id="hint-10" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Petunjuk No. 10:</strong> Garis normal tegak lurus garis singgung sehingga berlaku $m_s \cdot m_n = -1 \implies m_n = -\dfrac{1}{m_s}$.
-                  </div>
-                </div>
-              </div>
-            </div>
+            <!-- Kontainer Dinamis Studi Kasus Bagian I (Paket Belajar vs Paket Simulasi UAS) -->
+            <div id="bagian1StoriesContainer"></div>
 
             <div class="mt-6 flex justify-end">
               <button
@@ -1536,7 +1311,7 @@
   <!-- APPLICATION DATA & JAVASCRIPT LOGIC        -->
   <!-- ========================================== -->
   <script>
-    const STORAGE_KEY = 'kisi_uas_math_lanjut_xii_v1';
+    const STORAGE_KEY = 'kisi_uas_math_lanjut_xii_v2';
     const ALLOWED_CLASSES = ['XII-1', 'XII-2'];
     const EXAM_DURATION_SECONDS = 120 * 60; // 120 minutes
 
@@ -1598,7 +1373,66 @@
       { no: 20, topik: 'Turunan Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menentukan persamaan garis singgung, garis normal, titik potong terhadap sumbu-Y, dan luas segitiga yang dibentuknya.', konteks: 'Kurva parabola $y = \\frac{1}{2}x^2 - 2x + 8$ di titik $P(4, 8)$ dan luas $\\Delta PQR$', level: 'L3', skor: 12 }
     ];
 
-    // 2. DATA KUNCI & PEMBAHASAN BAGIAN I (ISIAN SINGKAT LKPD NO. 1-10)
+    // 2. PAKET SOAL DINAMIS: MODE BELAJAR (PAKET A) VS MODE SIMULASI UAS (PAKET B)
+    const BAGIAN1_STORIES_BELAJAR = [
+      {
+        theme: 'poli',
+        badgeText: 'Studi Kasus 1 (No. 1–5) &bull; Limit Fungsi: Pengelolaan Kualitas Air Kolam Budidaya',
+        pointsText: '5 Soal &times; 2 Poin = 10 Poin',
+        introHtml: `<p>Sebuah tambak modern memantau tingkat keasaman dan kejernihan air secara otomatis. Pada tahap penyaringan awal, indeks kejernihan air $P(t)$ pada menit ke-$t$ dimodelkan oleh fungsi sepotong-potong:</p><div class="bg-white p-3.5 rounded-xl border border-poli-200/80 text-sm overflow-x-auto shadow-sm">$$P(t) = \\begin{cases} \\dfrac{t^2 - 16}{t - 4}, & t \\neq 4 \\\\ 3m - 1, & t = 4 \\end{cases}$$</div>`,
+        questions: [
+          { no: 1, level: 'L1', prefixHtml: 'Untuk memeriksa kestabilan kejernihan menjelang menit ke-$4$, pengelola menghitung limit fungsi aljabar dengan memfaktorkan pembilang sehingga diperoleh $\\lim_{t \\to 4} \\dfrac{t^2 - 16}{t - 4} = \\lim_{t \\to 4} (t + 4) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Faktorkan pembilang $t^2 - 16 = (t - 4)(t + 4)$, sederhanakan faktor $(t - 4)$, lalu substitusikan $t = 4$ ke $(t + 4)$.' },
+          { no: 2, level: 'L2', prefixHtml: 'Agar sistem sensor tidak mendeteksi lonjakan sesaat (fungsi $P(t)$ harus kontinu di $t = 4$), maka nilai parameter $m$ yang harus diatur adalah', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Syarat fungsi kontinu di $t = 4$ adalah $P(4) = \\lim_{t \\to 4} P(t)$, sehingga $3m - 1 = 8$.' },
+          { no: 3, level: 'L2', prefixHtml: 'Setelah pompa filtrasi utama aktif (untuk $t > 3$), kadar oksigen terlarut (dalam satuan skala sensor) dinyatakan oleh $K(t) = \\dfrac{60t + 15}{2t - 6}$. Apabila pompa bekerja terus-menerus dalam jangka waktu sangat lama ($t \\to \\infty$), kadar oksigen akan stabil mendekati nilai batas $\\lim_{t \\to \\infty} K(t) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' (yang menjadi persamaan asimtot datar $y = 30$).', hint: 'Karena derajat pembilang dan penyebut sama ($t^1$), bagi koefisien pangkat tertinggi pembilang dengan penyebut: $\\dfrac{60}{2}$.' },
+          { no: 4, level: 'L1', prefixHtml: 'Sementara itu, titik kritis lonjakan tak hingga pada kurva $y = K(t) = \\dfrac{60t + 15}{2t - 6}$ terjadi pada asimtot tegak di garis $t =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Asimtot tegak fungsi rasional diperoleh ketika penyebut bernilai nol (dan pembilang tak nol): $2t - 6 = 0$.' },
+          { no: 5, level: 'L2', prefixHtml: 'Terakhir, kestabilan gelombang permukaan air pada sudut osilasi sangat kecil $x \\to 0$ (radian) dievaluasi melalui faktor $F = \\lim_{x \\to 0} \\dfrac{\\tan 9x - \\sin 3x}{2x}$. Nilai faktor $F$ tersebut adalah', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Pisahkan pecahan menjadi $\\lim_{x \\to 0} \\dfrac{\\tan 9x}{2x} - \\lim_{x \\to 0} \\dfrac{\\sin 3x}{2x} = \\dfrac{9}{2} - \\dfrac{3}{2}$.' }
+        ]
+      },
+      {
+        theme: 'matriks',
+        badgeText: 'Studi Kasus 2 (No. 6–10) &bull; Turunan Fungsi Aljabar: Uji Terbang Drone Pengantar Paket',
+        pointsText: '5 Soal &times; 2 Poin = 10 Poin',
+        introHtml: `<p>Sebuah tim riset menguji terbang <em>drone</em> logistik secara vertikal. Ketinggian <em>drone</em> $h(t)$ (dalam meter) pada detik ke-$t$ memenuhi persamaan:</p><div class="bg-white p-3.5 rounded-xl border border-matriks-200/80 text-sm overflow-x-auto shadow-sm">$$h(t) = 2t^3 - 9t^2 + 12t + 5$$</div>`,
+        questions: [
+          { no: 6, level: 'L1', prefixHtml: 'Menggunakan dalil-dalil turunan dasar, rumus kecepatan vertikal sesaat $v(t) = h\'(t)$ adalah', placeholder: 'Contoh: 6t^2-18t+12', inputmode: 'text', wideInput: true, suffixHtml: ' <span class="text-xs text-slate-500">(gunakan tanda <code>^</code> untuk pangkat, misal <code>t^2</code>)</span>.', hint: 'Turunkan tiap suku $h(t) = 2t^3 - 9t^2 + 12t + 5$ menggunakan dalil pangkat $\\dfrac{d}{dt}(at^n) = a \\cdot n \\cdot t^{n-1}$.' },
+          { no: 7, level: 'L1', prefixHtml: 'Berdasarkan rumus tersebut, besar kecepatan vertikal <em>drone</em> tepat pada detik ke-$3$ ($t = 3$) adalah $v(3) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' $\\text{m/s}$.', hint: 'Substitusikan $t = 3$ ke fungsi kecepatan $v(t) = 6t^2 - 18t + 12$.' },
+          { no: 8, level: 'L2', prefixHtml: 'Pada sistem daya baterai, fungsi pemakaian energi dimodelkan oleh $D(x) = (3x - 5)^3$. Dengan menerapkan dalil aturan rantai untuk mencari $D\'(x)$, laju perubahan energi saat $x = 2$, yakni $D\'(2)$, bernilai', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Gunakan aturan rantai: $D\'(x) = 3(3x - 5)^2 \\cdot \\dfrac{d}{dx}(3x - 5) = 9(3x - 5)^2$, lalu substitusikan $x = 2$.' },
+          { no: 9, level: 'L2', prefixHtml: 'Saat <em>drone</em> bermanuver mengikuti jalur parabolik $y = x^2 + 2x - 5$, kamera pemindai diarahkan menyinggung lintasan tepat di titik $Q(1, -2)$. Gradien garis singgung lintasan di titik $Q(1, -2)$ adalah $m_s = y\'(1) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Cari turunan pertama $y\' = 2x + 2$, kemudian substitusikan absis $x = 1$.' },
+          { no: 10, level: 'L2', prefixHtml: 'Untuk keperluan kalibrasi, dipancarkan sinar sensor tegak lurus lintasan sepanjang garis normal di titik $Q(1, -2)$, yang memiliki gradien $m_n =$', placeholder: 'Contoh: -1/4', inputmode: 'text', suffixHtml: ' <span class="text-xs text-slate-500">(boleh ditulis pecahan <code>-1/4</code> atau desimal <code>-0,25</code>)</span>.', hint: 'Garis normal tegak lurus garis singgung sehingga berlaku $m_s \\cdot m_n = -1 \\implies m_n = -\\dfrac{1}{m_s}$.' }
+        ]
+      }
+    ];
+
+    const BAGIAN1_STORIES_SIMULASI = [
+      {
+        theme: 'poli',
+        badgeText: 'Studi Kasus 1 (No. 1–5) &bull; Limit Fungsi: Sistem Pendingin Ruang Server Data',
+        pointsText: '5 Soal &times; 2 Poin = 10 Poin',
+        introHtml: `<p>Sebuah pusat data (<em>data center</em>) memantau suhu cairan pendingin secara otomatis. Pada fase stabilisasi awal, indeks suhu $S(t)$ pada menit ke-$t$ dimodelkan oleh fungsi sepotong-potong:</p><div class="bg-white p-3.5 rounded-xl border border-poli-200/80 text-sm overflow-x-auto shadow-sm">$$S(t) = \\begin{cases} \\dfrac{t^2 - 25}{t - 5}, & t \\neq 5 \\\\ 2k + 4, & t = 5 \\end{cases}$$</div>`,
+        questions: [
+          { no: 1, level: 'L1', prefixHtml: 'Untuk memeriksa kestabilan suhu menjelang menit ke-$5$, teknisi menghitung limit fungsi aljabar dengan memfaktorkan pembilang sehingga diperoleh $\\lim_{t \\to 5} \\dfrac{t^2 - 25}{t - 5} = \\lim_{t \\to 5} (t + 5) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Faktorkan $t^2 - 25 = (t - 5)(t + 5)$.' },
+          { no: 2, level: 'L2', prefixHtml: 'Agar sensor suhu tidak memicu alarm lonjakan sesaat (fungsi $S(t)$ harus kontinu di $t = 5$), maka nilai parameter $k$ yang harus diatur adalah', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Gunakan syarat kontinu $S(5) = \\lim_{t \\to 5} S(t)$.' },
+          { no: 3, level: 'L2', prefixHtml: 'Setelah unit <em>chiller</em> utama aktif (untuk $t > 4$), laju aliran fluida pendingin (dalam satuan skala sensor) dinyatakan oleh $Q(t) = \\dfrac{48t + 20}{3t - 12}$. Apabila sistem bekerja terus-menerus dalam jangka waktu sangat lama ($t \\to \\infty$), laju aliran stabil mendekati nilai batas $\\lim_{t \\to \\infty} Q(t) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' (yang menjadi persamaan asimtot datar $y = 16$).', hint: 'Bagi koefisien pangkat tertinggi pembilang dengan penyebut.' },
+          { no: 4, level: 'L1', prefixHtml: 'Sementara itu, titik kritis lonjakan tak hingga pada kurva $y = Q(t) = \\dfrac{48t + 20}{3t - 12}$ terjadi pada asimtot tegak di garis $t =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Cari pembuat nol penyebut $3t - 12 = 0$.' },
+          { no: 5, level: 'L2', prefixHtml: 'Terakhir, kestabilan getaran kipas pada sudut simpangan sangat kecil $x \\to 0$ (radian) dievaluasi melalui faktor $G = \\lim_{x \\to 0} \\dfrac{\\sin 10x + \\tan 5x}{3x}$. Nilai faktor $G$ tersebut adalah', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Pisahkan menjadi $\\frac{10}{3} + \\frac{5}{3}$.' }
+        ]
+      },
+      {
+        theme: 'matriks',
+        badgeText: 'Studi Kasus 2 (No. 6–10) &bull; Turunan Fungsi Aljabar: Peluncuran Roket Air Sains',
+        pointsText: '5 Soal &times; 2 Poin = 10 Poin',
+        introHtml: `<p>Tim klub sains sekolah menguji peluncuran roket air secara vertikal. Ketinggian roket $s(t)$ (dalam meter) pada detik ke-$t$ memenuhi persamaan:</p><div class="bg-white p-3.5 rounded-xl border border-matriks-200/80 text-sm overflow-x-auto shadow-sm">$$s(t) = t^3 - 6t^2 + 15t + 4$$</div>`,
+        questions: [
+          { no: 6, level: 'L1', prefixHtml: 'Menggunakan dalil-dalil turunan dasar, rumus kecepatan vertikal sesaat $v(t) = s\'(t)$ adalah', placeholder: 'Contoh: 3t^2-12t+15', inputmode: 'text', wideInput: true, suffixHtml: ' <span class="text-xs text-slate-500">(gunakan tanda <code>^</code> untuk pangkat, misal <code>t^2</code>)</span>.', hint: 'Turunkan tiap suku $s(t)$ dengan dalil pangkat.' },
+          { no: 7, level: 'L1', prefixHtml: 'Berdasarkan rumus tersebut, besar kecepatan vertikal roket tepat pada detik ke-$2$ ($t = 2$) adalah $v(2) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' $\\text{m/s}$.', hint: 'Substitusikan $t = 2$ ke $v(t)$.' },
+          { no: 8, level: 'L2', prefixHtml: 'Pada tabung peluncur, tekanan udara dimodelkan oleh $P(x) = (2x - 3)^4$. Dengan menerapkan dalil aturan rantai untuk mencari $P\'(x)$, laju perubahan tekanan saat $x = 2$, yakni $P\'(2)$, bernilai', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Gunakan aturan rantai pada $(2x - 3)^4$.' },
+          { no: 9, level: 'L2', prefixHtml: 'Saat roket meluncur mengikuti lintasan parabolik $y = x^2 - 4x + 7$, kamera pelacak diarahkan menyinggung lintasan tepat di titik $R(3, 4)$. Gradien garis singgung lintasan di titik $R(3, 4)$ adalah $m_s = y\'(3) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Hitung $y\'(3)$ dari $y\' = 2x - 4$.' },
+          { no: 10, level: 'L2', prefixHtml: 'Untuk keperluan kalibrasi, dipancarkan sinar laser tegak lurus lintasan sepanjang garis normal di titik $R(3, 4)$, yang memiliki gradien $m_n =$', placeholder: 'Contoh: -1/2', inputmode: 'text', suffixHtml: ' <span class="text-xs text-slate-500">(boleh ditulis pecahan <code>-1/2</code> atau desimal <code>-0,5</code>)</span>.', hint: 'Gunakan hubungan $m_s \\cdot m_n = -1$.' }
+        ]
+      }
+    ];
+
+    // DATA KUNCI & PEMBAHASAN BAGIAN I — PAKET BELAJAR
     const BAGIAN1_QUESTIONS = [
       { no: 1, topik: 'Limit Fungsi', skor: 2, promptShort: 'Nilai limit kejernihan air $\\lim_{t \\to 4} \\dfrac{t^2 - 16}{t - 4}$', acceptedAnswers: ['8'], displayAnswer: '8', explanation: 'Faktorkan pembilang $t^2 - 16 = (t - 4)(t + 4)$: $$\\lim_{t \\to 4} \\frac{(t - 4)(t + 4)}{t - 4} = \\lim_{t \\to 4} (t + 4) = 4 + 4 = 8$$' },
       { no: 2, topik: 'Limit Fungsi', skor: 2, promptShort: 'Nilai parameter $m$ agar fungsi $P(t)$ kontinu di $t = 4$', acceptedAnswers: ['3'], displayAnswer: '3', explanation: 'Syarat $P(t)$ kontinu di $t = 4$ adalah $P(4) = \\lim_{t \\to 4} P(t)$: $$3m - 1 = 8 \\implies 3m = 9 \\implies m = 3$$' },
@@ -1610,6 +1444,20 @@
       { no: 8, topik: 'Turunan Fungsi', skor: 2, promptShort: 'Laju perubahan energi $D\'(2)$ dari $D(x) = (3x - 5)^3$ dengan aturan rantai', acceptedAnswers: ['9'], displayAnswer: '9', explanation: 'Terapkan aturan rantai pada $D(x) = (3x - 5)^3$: $$D\'(x) = 3(3x - 5)^2 \\cdot 3 = 9(3x - 5)^2$$ Substitusikan $x = 2$: $$D\'(2) = 9(3(2) - 5)^2 = 9(1)^2 = 9$$' },
       { no: 9, topik: 'Turunan Fungsi', skor: 2, promptShort: 'Gradien garis singgung lintasan $y = x^2 + 2x - 5$ di titik $Q(1, -2)$', acceptedAnswers: ['4'], displayAnswer: '4', explanation: 'Tentukan turunan pertama kurva $y = x^2 + 2x - 5$: $$y\' = 2x + 2$$ Gradien garis singgung di $Q(1, -2)$ adalah $m_s = y\'(1) = 2(1) + 2 = 4$.' },
       { no: 10, topik: 'Turunan Fungsi', skor: 2, promptShort: 'Gradien garis normal $m_n$ di titik $Q(1, -2)$', acceptedAnswers: ['-1/4', '-0.25', '-1:4'], displayAnswer: '-1/4 (atau -0,25)', explanation: 'Karena garis normal tegak lurus terhadap garis singgung ($m_s = 4$), maka berlaku $m_s \\cdot m_n = -1$: $$m_n = -\\frac{1}{m_s} = -\\frac{1}{4} = -0{,}25$$' }
+    ];
+
+    // DATA KUNCI & PEMBAHASAN BAGIAN I — PAKET SIMULASI UAS
+    const BAGIAN1_QUESTIONS_SIMULASI = [
+      { no: 1, topik: 'Limit Fungsi', skor: 2, promptShort: 'Nilai limit suhu pendingin $\\lim_{t \\to 5} \\dfrac{t^2 - 25}{t - 5}$', acceptedAnswers: ['10'], displayAnswer: '10', explanation: 'Faktorkan pembilang $t^2 - 25 = (t - 5)(t + 5)$: $$\\lim_{t \\to 5} \\frac{(t - 5)(t + 5)}{t - 5} = \\lim_{t \\to 5} (t + 5) = 5 + 5 = 10$$' },
+      { no: 2, topik: 'Limit Fungsi', skor: 2, promptShort: 'Nilai parameter $k$ agar fungsi $S(t)$ kontinu di $t = 5$', acceptedAnswers: ['3'], displayAnswer: '3', explanation: 'Syarat $S(t)$ kontinu di $t = 5$ adalah $S(5) = \\lim_{t \\to 5} S(t)$: $$2k + 4 = 10 \\implies 2k = 6 \\implies k = 3$$' },
+      { no: 3, topik: 'Limit Fungsi', skor: 2, promptShort: 'Nilai batas laju aliran fluida jangka panjang $\\lim_{t \\to \\infty} \\dfrac{48t + 20}{3t - 12}$', acceptedAnswers: ['16'], displayAnswer: '16', explanation: 'Bagi pembilang dan penyebut dengan pangkat tertinggi $t$: $$\\lim_{t \\to \\infty} \\frac{48 + \\frac{20}{t}}{3 - \\frac{12}{t}} = \\frac{48}{3} = 16$$ (Asimtot datar adalah $y = 16$).' },
+      { no: 4, topik: 'Limit Fungsi', skor: 2, promptShort: 'Persamaan asimtot tegak kurva $Q(t) = \\dfrac{48t + 20}{3t - 12}$ (nilai $t$)', acceptedAnswers: ['4', 't=4'], displayAnswer: '4', explanation: 'Asimtot tegak terjadi saat penyebut bernilai $0$ dan pembilang $\\neq 0$: $$3t - 12 = 0 \\implies 3t = 12 \\implies t = 4$$ (Pembilang $48(4)+20 = 212 \\neq 0$).' },
+      { no: 5, topik: 'Limit Fungsi', skor: 2, promptShort: 'Nilai faktor getaran kipas $G = \\lim_{x \\to 0} \\dfrac{\\sin 10x + \\tan 5x}{3x}$', acceptedAnswers: ['5'], displayAnswer: '5', explanation: 'Gunakan sifat dasar limit trigonometri: $$G = \\lim_{x \\to 0} \\frac{\\sin 10x}{3x} + \\lim_{x \\to 0} \\frac{\\tan 5x}{3x} = \\frac{10}{3} + \\frac{5}{3} = \\frac{15}{3} = 5$$' },
+      { no: 6, topik: 'Turunan Fungsi', skor: 2, promptShort: 'Rumus kecepatan vertikal sesaat $v(t) = s\'(t)$ dari $s(t) = t^3 - 6t^2 + 15t + 4$', acceptedAnswers: ['3t^2-12t+15', 'v(t)=3t^2-12t+15', "s'(t)=3t^2-12t+15"], displayAnswer: '3t^2 - 12t + 15', explanation: 'Turunkan setiap suku polinomial $s(t) = t^3 - 6t^2 + 15t + 4$: $$v(t) = s\'(t) = 3t^2 - 12t + 15$$' },
+      { no: 7, topik: 'Turunan Fungsi', skor: 2, promptShort: 'Kecepatan vertikal roket tepat pada detik ke-2, $v(2)$ (dalam $\\text{m/s}$)', acceptedAnswers: ['3', '3m/s'], displayAnswer: '3', explanation: 'Substitusikan $t = 2$ ke $v(t) = 3t^2 - 12t + 15$: $$v(2) = 3(2)^2 - 12(2) + 15 = 12 - 24 + 15 = 3\\text{ m/s}$$' },
+      { no: 8, topik: 'Turunan Fungsi', skor: 2, promptShort: 'Laju perubahan tekanan $P\'(2)$ dari $P(x) = (2x - 3)^4$ dengan aturan rantai', acceptedAnswers: ['8'], displayAnswer: '8', explanation: 'Terapkan aturan rantai pada $P(x) = (2x - 3)^4$: $$P\'(x) = 4(2x - 3)^3 \\cdot 2 = 8(2x - 3)^3$$ Substitusikan $x = 2$: $$P\'(2) = 8(2(2) - 3)^3 = 8(1)^3 = 8$$' },
+      { no: 9, topik: 'Turunan Fungsi', skor: 2, promptShort: 'Gradien garis singgung lintasan $y = x^2 - 4x + 7$ di titik $R(3, 4)$', acceptedAnswers: ['2'], displayAnswer: '2', explanation: 'Tentukan turunan pertama kurva $y = x^2 - 4x + 7$: $$y\' = 2x - 4$$ Gradien garis singgung di $R(3, 4)$ adalah $m_s = y\'(3) = 2(3) - 4 = 2$.' },
+      { no: 10, topik: 'Turunan Fungsi', skor: 2, promptShort: 'Gradien garis normal $m_n$ di titik $R(3, 4)$', acceptedAnswers: ['-1/2', '-0.5', '-1:2'], displayAnswer: '-1/2 (atau -0,5)', explanation: 'Karena garis normal tegak lurus terhadap garis singgung ($m_s = 2$), maka berlaku $m_s \\cdot m_n = -1$: $$m_n = -\\frac{1}{m_s} = -\\frac{1}{2} = -0{,}5$$' }
     ];
 
     // 3. DATA BAGIAN II — MENJODOHKAN (NO. 11-15 & OPSI A-G | 4 POIN PER SOAL)
@@ -1629,6 +1477,24 @@
       { no: 13, topik: 'Limit Fungsi', level: 'L2', skor: 4, questionLatex: 'Nilai dari $\\displaystyle \\lim_{x \\to \\infty} \\left(\\sqrt{9x^2 + 6x + 5} - (3x + 4)\\right)$ adalah ....', hint: 'Ubah $(3x + 4)$ menjadi $\\sqrt{(3x + 4)^2} = \\sqrt{9x^2 + 24x + 16}$, lalu terapkan rumus $\\dfrac{b - q}{2\\sqrt{a}}$.', correctOption: 'B', explanation: 'Nyatakan dalam bentuk akar: $$\\lim_{x \\to \\infty} \\left(\\sqrt{9x^2 + 6x + 5} - \\sqrt{9x^2 + 24x + 16}\\right)$$ Karena $a = p = 9$, gunakan rumus $\\dfrac{b - q}{2\\sqrt{a}} = \\dfrac{6 - 24}{2\\sqrt{9}} = \\dfrac{-18}{6} = -3$. Jawaban yang tepat adalah <strong>B ($-3$)</strong>.' },
       { no: 14, topik: 'Turunan Fungsi', level: 'L2', skor: 4, questionLatex: 'Diketahui $f(x) = (x^2 + 2)(2x - 3)$. Nilai dari $f\'(1)$ adalah ....', hint: 'Gunakan dalil perkalian $f\'(x) = u\'v + uv\'$ dengan $u = x^2 + 2$ dan $v = 2x - 3$, lalu substitusikan $x = 1$.', correctOption: 'E', explanation: 'Misalkan $u = x^2 + 2 \\implies u\' = 2x$ dan $v = 2x - 3 \\implies v\' = 2$. Dengan dalil perkalian: $$f\'(x) = 2x(2x - 3) + (x^2 + 2)(2)$$ Substitusikan $x = 1$: $$f\'(1) = 2(1)(-1) + (3)(2) = -2 + 6 = 4$$ Jawaban yang tepat adalah <strong>E ($4$)</strong>.' },
       { no: 15, topik: 'Turunan Fungsi', level: 'L2', skor: 4, questionLatex: 'Diketahui $g(x) = \\dfrac{3x - 1}{x + 2}$ untuk $x \\neq -2$. Nilai dari $g\'(-1)$ adalah ....', hint: 'Gunakan dalil pembagian $g\'(x) = \\dfrac{u\'v - uv\'}{v^2}$ dengan $u = 3x - 1$ dan $v = x + 2$.', correctOption: 'G', explanation: 'Misalkan $u = 3x - 1 \\implies u\' = 3$ dan $v = x + 2 \\implies v\' = 1$. Dengan dalil pembagian: $$g\'(x) = \\frac{3(x + 2) - (3x - 1)(1)}{(x + 2)^2} = \\frac{3x + 6 - 3x + 1}{(x + 2)^2} = \\frac{7}{(x + 2)^2}$$ Substitusikan $x = -1$: $$g\'(-1) = \\frac{7}{(-1 + 2)^2} = \\frac{7}{1} = 7$$ Jawaban yang tepat adalah <strong>G ($7$)</strong>.' }
+    ];
+
+    const BAGIAN2_OPTIONS_SIMULASI = [
+      { code: 'A', labelLatex: '$-4$' },
+      { code: 'B', labelLatex: '$-2$' },
+      { code: 'C', labelLatex: '$2$' },
+      { code: 'D', labelLatex: '$5$' },
+      { code: 'E', labelLatex: '$8$' },
+      { code: 'F', labelLatex: '$9$' },
+      { code: 'G', labelLatex: '$10$' }
+    ];
+
+    const BAGIAN2_QUESTIONS_SIMULASI = [
+      { no: 11, topik: 'Limit Fungsi', level: 'L2', skor: 4, questionLatex: 'Nilai dari $\\displaystyle \\lim_{x \\to 16} \\frac{x - 16}{\\sqrt{x} - 4}$ adalah ....', hint: 'Faktorkan pembilang $x - 16 = (\\sqrt{x} - 4)(\\sqrt{x} + 4)$.', correctOption: 'E', explanation: 'Faktorkan $x - 16 = (\\sqrt{x} - 4)(\\sqrt{x} + 4)$: $$\\lim_{x \\to 16} \\frac{(\\sqrt{x} - 4)(\\sqrt{x} + 4)}{\\sqrt{x} - 4} = \\lim_{x \\to 16} (\\sqrt{x} + 4) = \\sqrt{16} + 4 = 8$$ Jawaban yang tepat adalah <strong>E ($8$)</strong>.' },
+      { no: 12, topik: 'Limit Fungsi', level: 'L2', skor: 4, questionLatex: 'Nilai dari $\\displaystyle \\lim_{x \\to 0} \\frac{1 - \\cos 4x}{2x \\cdot \\sin 2x}$ adalah ....', hint: 'Gunakan identitas $1 - \\cos 4x = 2\\sin^2 2x$.', correctOption: 'C', explanation: 'Gunakan identitas $1 - \\cos 4x = 2\\sin^2 2x$: $$\\lim_{x \\to 0} \\frac{2 \\sin 2x \\cdot \\sin 2x}{2x \\cdot \\sin 2x} = \\lim_{x \\to 0} \\frac{\\sin 2x}{x} = 2$$ Jawaban yang tepat adalah <strong>C ($2$)</strong>.' },
+      { no: 13, topik: 'Limit Fungsi', level: 'L2', skor: 4, questionLatex: 'Nilai dari $\\displaystyle \\lim_{x \\to \\infty} \\left(\\sqrt{4x^2 + 4x + 7} - (2x + 3)\\right)$ adalah ....', hint: 'Ubah $(2x + 3) = \\sqrt{4x^2 + 12x + 9}$ lalu gunakan $\\dfrac{b - q}{2\\sqrt{a}}$.', correctOption: 'B', explanation: 'Nyatakan dalam bentuk akar: $$\\lim_{x \\to \\infty} \\left(\\sqrt{4x^2 + 4x + 7} - \\sqrt{4x^2 + 12x + 9}\\right) = \\frac{4 - 12}{2\\sqrt{4}} = \\frac{-8}{4} = -2$$ Jawaban yang tepat adalah <strong>B ($-2$)</strong>.' },
+      { no: 14, topik: 'Turunan Fungsi', level: 'L2', skor: 4, questionLatex: 'Diketahui $f(x) = (x^2 + 3)(2x - 1)$. Nilai dari $f\'(1)$ adalah ....', hint: 'Gunakan dalil perkalian $f\'(x) = u\'v + uv\'$.', correctOption: 'G', explanation: 'Misalkan $u = x^2 + 3 \\implies u\' = 2x$ dan $v = 2x - 1 \\implies v\' = 2$. Dengan dalil perkalian: $$f\'(x) = 2x(2x - 1) + (x^2 + 3)(2)$$ Substitusikan $x = 1$: $$f\'(1) = 2(1)(1) + (4)(2) = 2 + 8 = 10$$ Jawaban yang tepat adalah <strong>G ($10$)</strong>.' },
+      { no: 15, topik: 'Turunan Fungsi', level: 'L2', skor: 4, questionLatex: 'Diketahui $g(x) = \\dfrac{4x - 1}{x + 1}$ untuk $x \\neq -1$. Nilai dari $g\'(0)$ adalah ....', hint: 'Gunakan dalil pembagian $g\'(x) = \\dfrac{u\'v - uv\'}{v^2}$.', correctOption: 'D', explanation: 'Misalkan $u = 4x - 1 \\implies u\' = 4$ dan $v = x + 1 \\implies v\' = 1$. Dengan dalil pembagian: $$g\'(x) = \\frac{4(x + 1) - (4x - 1)(1)}{(x + 1)^2} = \\frac{5}{(x + 1)^2}$$ Substitusikan $x = 0$: $$g\'(0) = \\frac{5}{(0 + 1)^2} = 5$$ Jawaban yang tepat adalah <strong>D ($5$)</strong>.' }
     ];
 
     // 4. DATA BAGIAN III — URAIAN HOTS & RUBRIK MANDIRI (NO. 16-20 | TOTAL 60 POIN)
@@ -1728,13 +1594,157 @@
       }
     ];
 
-    // 5. STATE MANAGEMENT & DETERMINISTIC STUDENT SESSION ID
-    function buildStudentSessionId(kelas, noAbsen) {
+    const BAGIAN3_QUESTIONS_SIMULASI = [
+      {
+        no: 16, topik: 'Limit Fungsi', level: 'L3', skor: 14,
+        title: 'Limit & Kekontinuan 2 Parameter (Tarif Listrik Progresif)',
+        stemLatex: 'Sebuah penyedia energi menetapkan tarif listrik progresif $B(x)$ (dalam ribuan rupiah) berdasarkan pemakaian $x$ (dalam kWh) sebagai berikut: $$B(x) = \\begin{cases} 3x + a, & 0 < x < 2 \\\\ bx^2 - 2x + 5, & 2 \\le x \\le 5 \\\\ \\dfrac{3x^2 - 75}{x - 5} + 15, & x > 5 \\end{cases}$$ Agar tidak terjadi lonjakan tagihan di batas pemakaian $x = 2$ kWh dan $x = 5$ kWh, fungsi $B(x)$ harus kontinu pada kedua titik tersebut.',
+        subQuestions: [
+          { id: 'a', label: 'a. Tentukan nilai $\\lim_{x \\to 5^+} B(x)$! (4 poin)' },
+          { id: 'b', label: 'b. Tentukan nilai $b$ agar $B(x)$ kontinu di $x = 5$! (5 poin)' },
+          { id: 'c', label: 'c. Tentukan nilai $a$ agar $B(x)$ kontinu di $x = 2$, lalu hitung tarif pemakaian untuk $1{,}5$ kWh! (5 poin)' }
+        ],
+        hint: 'Faktorkan $3x^2 - 75 = 3(x - 5)(x + 5)$ untuk menghitung limit kanan di $x = 5$.',
+        rubricItems: [
+          { id: '16_1', points: 2, text: 'Memfaktorkan pembilang cabang $x > 5$: $3x^2 - 75 = 3(x^2 - 25) = 3(x - 5)(x + 5)$.' },
+          { id: '16_2', points: 2, text: 'Menghitung nilai limit kanan $\\lim_{x \\to 5^+} B(x) = \\lim_{x \\to 5^+} (3(x + 5) + 15) = 30 + 15 = 45$.' },
+          { id: '16_3', points: 2, text: 'Menuliskan syarat kontinu di $x = 5$: $B(5) = \\lim_{x \\to 5^+} B(x) \\implies 25b - 10 + 5 = 45$.' },
+          { id: '16_4', points: 3, text: 'Menyelesaikan persamaan $25b - 5 = 45 \\implies 25b = 50$ sehingga diperoleh $b = 2$.' },
+          { id: '16_5', points: 3, text: 'Menerapkan syarat kontinu di $x = 2$: $3(2) + a = 2(2)^2 - 2(2) + 5 \\implies 6 + a = 9 \\implies a = 3$.' },
+          { id: '16_6', points: 2, text: 'Menghitung tarif $1{,}5$ kWh: $B(1{,}5) = 3(1{,}5) + 3 = 7{,}5$ (ribuan rupiah) $= \\text{Rp}7.500{,}00$.' }
+        ],
+        solutionLatex: `<div class="space-y-2 text-sm text-slate-800"><p><strong>Langkah a (Limit Kanan di $x = 5$):</strong></p><p>$$\\lim_{x \\to 5^+} B(x) = \\lim_{x \\to 5^+} \\left(\\frac{3(x - 5)(x + 5)}{x - 5} + 15\\right) = 3(10) + 15 = 45$$</p><p><strong>Langkah b (Mencari Nilai $b$ di $x = 5$):</strong></p><p>$$B(5) = 25b - 10 + 5 = 45 \\implies 25b - 5 = 45 \\implies 25b = 50 \\implies b = 2$$</p><p><strong>Langkah c (Mencari Nilai $a$ di $x = 2$ &amp; Tarif $1{,}5$ kWh):</strong></p><p>$$\\lim_{x \\to 2^-} B(x) = B(2) \\implies 3(2) + a = 2(2)^2 - 2(2) + 5 \\implies 6 + a = 9 \\implies a = 3$$</p><p>Untuk $x = 1{,}5 \\in (0, 2)$: $B(1{,}5) = 3(1{,}5) + 3 = 7{,}5$ (ribuan rupiah) $= \\mathbf{\\text{Rp}7.500{,}00}$.</p></div>`
+      },
+      {
+        no: 17, topik: 'Limit Fungsi', level: 'L3', skor: 14,
+        title: 'Asimtot Kurva Rasional & Limit Trigonometri Lanjut (Reaktor Hidroponik)',
+        stemLatex: 'Kadar zat gizi cair $C(t)$ (dalam $\\text{mg/L}$) terhadap waktu $t$ (dalam jam, $t \\ge 0$) pada reaktor hidroponik dimodelkan oleh: $$C(t) = \\frac{3t^2 - 3t - 18}{t^2 - 5t + 6}$$',
+        subQuestions: [
+          { id: 'a', label: 'a. Analisislah pembuat nol penyebut untuk menentukan letak lubang (diskontinuitas dapat dihapus) serta persamaan asimtot tegak kurva $C(t)$ menggunakan limit! (6 poin)' },
+          { id: 'b', label: 'b. Tentukan persamaan asimtot datar kurva $C(t)$ dan jelaskan maknanya dalam jangka waktu sangat panjang! (4 poin)' },
+          { id: 'c', label: 'c. Hitunglah nilai limit trigonometri $N = \\lim_{\\theta \\to 0} \\dfrac{\\cos 2\\theta - \\cos 8\\theta}{\\theta \\cdot \\sin 5\\theta}$! (4 poin)' }
+        ],
+        hint: 'Faktorkan pembilang $3(t - 3)(t + 2)$ dan penyebut $(t - 3)(t - 2)$.',
+        rubricItems: [
+          { id: '17_1', points: 2, text: 'Memfaktorkan pembilang dan penyebut dengan tepat: $C(t) = \\dfrac{3(t - 3)(t + 2)}{(t - 3)(t - 2)}$ dengan pembuat nol penyebut $t = 3$ dan $t = 2$.' },
+          { id: '17_2', points: 2, text: 'Menunjukkan faktor persekutuan $(t - 3)$ menghasilkan lubang di $(3, 15)$ karena $\\lim_{t \\to 3} \\frac{3(t + 2)}{t - 2} = 15$.' },
+          { id: '17_3', points: 2, text: 'Menunjukkan bahwa di $t = 2$ limitnya tak hingga ($\\pm\\infty$), sehingga persamaan asimtot tegaknya adalah $t = 2$.' },
+          { id: '17_4', points: 2, text: 'Menghitung $\\lim_{t \\to \\infty} C(t) = 3$ sehingga persamaan asimtot datarnya adalah $y = 3$.' },
+          { id: '17_5', points: 2, text: 'Menjelaskan makna asimtot datar: dalam jangka waktu sangat panjang, kadar zat gizi stabil mendekati $3\\text{ mg/L}$.' },
+          { id: '17_6', points: 2, text: 'Mengubah $\\cos 2\\theta - \\cos 8\\theta = -2\\sin 5\\theta \\sin(-3\\theta) = 2\\sin 5\\theta \\sin 3\\theta$.' },
+          { id: '17_7', points: 2, text: 'Menyederhanakan dan menghitung nilai akhir limit $N = \\lim_{\\theta \\to 0} \\dfrac{2\\sin 3\\theta}{\\theta} = 2(3) = 6$.' }
+        ],
+        solutionLatex: `<div class="space-y-2 text-sm text-slate-800"><p><strong>Langkah a (Lubang &amp; Asimtot Tegak):</strong></p><p>$$C(t) = \\frac{3(t^2 - t - 6)}{(t - 3)(t - 2)} = \\frac{3(t - 3)(t + 2)}{(t - 3)(t - 2)}$$</p><p>&bull; Di $t = 3$: $\\lim_{t \\to 3} C(t) = \\lim_{t \\to 3} \\frac{3(t + 2)}{t - 2} = \\frac{3(5)}{1} = 15 \\implies$ <strong>lubang di titik $(3, 15)$</strong>.</p><p>&bull; Di $t = 2$: penyebut $0$ dan pembilang $12 \\neq 0 \\implies \\lim_{t \\to 2} C(t) = \\pm\\infty \\implies$ <strong>asimtot tegak $t = 2$</strong>.</p><p><strong>Langkah b (Asimtot Datar &amp; Maknanya):</strong></p><p>$$\\lim_{t \\to \\infty} C(t) = \\frac{3}{1} = 3 \\implies \\text{Asimtot datar } y = 3$$</p><p>Maknanya: dalam jangka waktu sangat panjang, kadar zat gizi cair stabil mendekati <strong>$3\\text{ mg/L}$</strong>.</p><p><strong>Langkah c (Limit Trigonometri Selisih Kosinus):</strong></p><p>$$\\cos 2\\theta - \\cos 8\\theta = -2\\sin 5\\theta \\sin(-3\\theta) = 2\\sin 5\\theta \\sin 3\\theta$$</p><p>$$N = \\lim_{\\theta \\to 0} \\frac{2\\sin 5\\theta \\sin 3\\theta}{\\theta \\cdot \\sin 5\\theta} = \\lim_{\\theta \\to 0} \\frac{2\\sin 3\\theta}{\\theta} = 2 \\cdot 3 = 6$$</p></div>`
+      },
+      {
+        no: 18, topik: 'Turunan Fungsi', level: 'L3', skor: 10,
+        title: 'Kombinasi 8 Dalil Turunan Fungsi Aljabar',
+        stemLatex: 'Diberikan dua fungsi aljabar berikut: $$f(x) = (x^2 - x)\\sqrt{2x + 1} \\quad \\text{dan} \\quad g(x) = \\left(\\frac{3x - 1}{x + 1}\\right)^3$$',
+        subQuestions: [
+          { id: 'a', label: 'a. Tentukan $f\'(x)$ menggunakan dalil perkalian dan aturan rantai, lalu hitung nilai $f\'(4)$! (5 poin)' },
+          { id: 'b', label: 'b. Tentukan $g\'(x)$ menggunakan aturan rantai dan dalil pembagian, lalu hitung nilai $g\'(0)$! (5 poin)' }
+        ],
+        hint: 'Gunakan dalil perkalian + aturan rantai untuk $f(x)$, serta aturan rantai + dalil pembagian untuk $g(x)$.',
+        rubricItems: [
+          { id: '18_1', points: 3, text: 'Menentukan $f\'(x) = (2x - 1)\\sqrt{2x + 1} + \\dfrac{x^2 - x}{\\sqrt{2x + 1}}$ dengan dalil perkalian dan aturan rantai.' },
+          { id: '18_2', points: 2, text: 'Menghitung nilai $f\'(4) = 7(3) + \\dfrac{12}{3} = 21 + 4 = 25$.' },
+          { id: '18_3', points: 3, text: 'Menentukan $g\'(x) = 3\\left(\\dfrac{3x - 1}{x + 1}\\right)^2 \\cdot \\dfrac{4}{(x + 1)^2} = \\dfrac{12(3x - 1)^2}{(x + 1)^4}$ dengan aturan rantai dan dalil pembagian.' },
+          { id: '18_4', points: 2, text: 'Menghitung nilai $g\'(0) = \\dfrac{12(-1)^2}{(1)^4} = 12$.' }
+        ],
+        solutionLatex: `<div class="space-y-2 text-sm text-slate-800"><p><strong>Langkah a (Turunan $f(x)$ &amp; Nilai $f'(4)$):</strong></p><p>Misalkan $u = x^2 - x \\implies u' = 2x - 1$ dan $v = (2x + 1)^{1/2} \\implies v' = \\frac{2}{2\\sqrt{2x + 1}} = \\frac{1}{\\sqrt{2x + 1}}$.</p><p>$$f'(x) = (2x - 1)\\sqrt{2x + 1} + \\frac{x^2 - x}{\\sqrt{2x + 1}}$$</p><p>Untuk $x = 4$: $\\sqrt{2(4) + 1} = 3$, sehingga $f'(4) = 7(3) + \\frac{16 - 4}{3} = 21 + 4 = \\mathbf{25}$.</p><p><strong>Langkah b (Turunan $g(x)$ &amp; Nilai $g'(0)$):</strong></p><p>Misalkan $h(x) = \\frac{3x - 1}{x + 1} \\implies h'(x) = \\frac{3(x + 1) - (3x - 1)(1)}{(x + 1)^2} = \\frac{4}{(x + 1)^2}$.</p><p>$$g'(x) = 3\\left(\\frac{3x - 1}{x + 1}\\right)^2 \\cdot \\frac{4}{(x + 1)^2} = \\frac{12(3x - 1)^2}{(x + 1)^4}$$</p><p>Untuk $x = 0$: $$g'(0) = \\frac{12(-1)^2}{(1)^4} = \\mathbf{12}$$</p></div>`
+      },
+      {
+        no: 19, topik: 'Turunan Fungsi', level: 'L3', skor: 10,
+        title: 'Garis Singgung Sejajar & Garis Normal (Jalur Seluncur Taman Bermain)',
+        stemLatex: 'Sebuah jalur seluncur taman bermain mengikuti kurva $y = x^3 - 3x^2 - 5x + 8$. Teknisi akan memasang rel lurus yang menyinggung kurva tersebut dan <strong>sejajar</strong> terhadap garis penyangga $4x - y + 5 = 0$.',
+        subQuestions: [
+          { id: 'a', label: 'a. Tentukan koordinat semua titik singgung yang mungkin pada kurva tersebut! (5 poin)' },
+          { id: 'b', label: 'b. Untuk titik singgung yang memiliki absis positif ($x > 0$), tentukan persamaan garis singgung dan persamaan garis normalnya! (5 poin)' }
+        ],
+        hint: 'Karena sejajar, gradien garis singgung sama dengan gradien garis $4x - y + 5 = 0$, yaitu $m_s = 4$.',
+        rubricItems: [
+          { id: '19_1', points: 2, text: 'Menentukan gradien garis $4x - y + 5 = 0$ yaitu $m_1 = 4$, sehingga gradien garis singgung sejajar adalah $m_s = 4$.' },
+          { id: '19_2', points: 3, text: 'Menyelesaikan $y\' = 3x^2 - 6x - 5 = 4 \\implies (x - 3)(x + 1) = 0$ sehingga diperoleh titik singgung $(3, -7)$ dan $(-1, 9)$.' },
+          { id: '19_3', points: 2, text: 'Menentukan persamaan garis singgung di titik $(3, -7)$ dengan $m_s = 4$: $y + 7 = 4(x - 3) \\implies y = 4x - 19$.' },
+          { id: '19_4', points: 3, text: 'Menentukan persamaan garis normal di titik $(3, -7)$ dengan $m_n = -\\frac{1}{4}$: $y + 7 = -\\frac{1}{4}(x - 3) \\implies x + 4y + 25 = 0$.' }
+        ],
+        solutionLatex: `<div class="space-y-2 text-sm text-slate-800"><p><strong>Langkah a (Menentukan Semua Titik Singgung):</strong></p><p>Garis $4x - y + 5 = 0 \\iff y = 4x + 5$ memiliki gradien $m_1 = 4$. Karena sejajar, maka $m_s = 4$.</p><p>$$y' = 3x^2 - 6x - 5 = 4 \\implies 3x^2 - 6x - 9 = 0 \\implies (x - 3)(x + 1) = 0 \\implies x = 3 \\text{ atau } x = -1$$</p><p>&bull; Untuk $x = 3 \\implies y = 27 - 27 - 15 + 8 = -7 \\implies$ titik <strong>$(3, -7)$</strong>.</p><p>&bull; Untuk $x = -1 \\implies y = -1 - 3 + 5 + 8 = 9 \\implies$ titik <strong>$(-1, 9)$</strong>.</p><p><strong>Langkah b (Persamaan Garis Singgung &amp; Garis Normal di $x > 0$):</strong></p><p>Titik singgung dengan absis positif adalah $(3, -7)$.</p><p>&bull; <strong>Garis Singgung ($m_s = 4$):</strong> $y + 7 = 4(x - 3) \\implies \\mathbf{y = 4x - 19}$.</p><p>&bull; <strong>Garis Normal ($m_n = -\\frac{1}{4}$):</strong> $y + 7 = -\\frac{1}{4}(x - 3) \\implies 4y + 28 = -x + 3 \\implies \\mathbf{x + 4y + 25 = 0}$.</p></div>`
+      },
+      {
+        no: 20, topik: 'Turunan Fungsi', level: 'L3', skor: 12,
+        title: 'Aplikasi Geometri Garis Singgung & Normal terhadap Sumbu-X',
+        stemLatex: 'Diketahui kurva parabola $y = \\dfrac{1}{2}x^2 - x + 2$ dengan titik $A(4, 6)$ terletak pada kurva.',
+        subQuestions: [
+          { id: 'a', label: 'a. Tentukan persamaan garis singgung dan persamaan garis normal kurva di titik $A(4, 6)$! (5 poin)' },
+          { id: 'b', label: 'b. Jika garis singgung memotong sumbu-X di titik $B$ dan garis normal memotong sumbu-X di titik $C$, tentukan koordinat $B$ dan $C$! (3 poin)' },
+          { id: 'c', label: 'c. Hitunglah luas segitiga $\\Delta ABC$! (4 poin)' }
+        ],
+        hint: 'Cari $y\' = x - 1$ untuk memperoleh $m_s = 3$ dan $m_n = -\\frac{1}{3}$. Titik potong sumbu-X diperoleh saat $y = 0$.',
+        rubricItems: [
+          { id: '20_1', points: 3, text: 'Menghitung $y\' = x - 1 \\implies m_s = 3$ dan menemukan persamaan garis singgung $y = 3x - 6$.' },
+          { id: '20_2', points: 2, text: 'Menentukan $m_n = -\\frac{1}{3}$ dan persamaan garis normal $x + 3y - 22 = 0$ (atau $y = -\\frac{1}{3}x + \\frac{22}{3}$).' },
+          { id: '20_3', points: 3, text: 'Menentukan titik potong sumbu-X ($y = 0$) dengan benar: $B(2, 0)$ dan $C(22, 0)$.' },
+          { id: '20_4', points: 4, text: 'Menghitung alas $BC = 20$, tinggi $y_A = 6$, dan luas $\\Delta ABC = \\frac{1}{2} \\times 20 \\times 6 = 60$ satuan luas.' }
+        ],
+        solutionLatex: `<div class="space-y-2 text-sm text-slate-800"><p><strong>Langkah a (Garis Singgung &amp; Garis Normal di $A(4, 6)$):</strong></p><p>$$y' = x - 1 \\implies m_s = y'(4) = 4 - 1 = 3, \\quad m_n = -\\frac{1}{3}$$</p><p>&bull; <strong>Garis Singgung:</strong> $y - 6 = 3(x - 4) \\implies y - 6 = 3x - 12 \\implies \\mathbf{y = 3x - 6}$.</p><p>&bull; <strong>Garis Normal:</strong> $y - 6 = -\\frac{1}{3}(x - 4) \\implies 3y - 18 = -x + 4 \\implies \\mathbf{x + 3y - 22 = 0}$.</p><p><strong>Langkah b (Titik Potong Sumbu-X, $y = 0$):</strong></p><p>&bull; Pada garis singgung $0 = 3x - 6 \\implies x = 2 \\implies \\mathbf{B(2, 0)}$.</p><p>&bull; Pada garis normal $x + 3(0) - 22 = 0 \\implies x = 22 \\implies \\mathbf{C(22, 0)}$.</p><p><strong>Langkah c (Luas Segitiga $\\Delta ABC$):</strong></p><p>Titik $B(2, 0)$ dan $C(22, 0)$ terletak pada sumbu-X, sehingga panjang alas $BC = |22 - 2| = 20$ satuan. Tinggi segitiga adalah jarak tegak lurus titik $A(4, 6)$ terhadap sumbu-X, yaitu $t = y_A = 6$ satuan.</p><p>$$L_{\\Delta ABC} = \\frac{1}{2} \\times \\text{alas} \\times \\text{tinggi} = \\frac{1}{2} \\times 20 \\times 6 = \\mathbf{60\\text{ satuan luas}}$$</p></div>`
+      }
+    ];
+
+    const QUESTION_SETS = {
+      belajar: {
+        label: 'Paket Latihan (Mode Belajar)',
+        dashB1Desc: '10 rumpang dalam 2 studi kasus kontekstual (Kualitas Air Kolam &amp; Uji Terbang Drone).',
+        dashB3Desc: '5 soal mendalam (Kekontinuan 2 Parameter, Asimtot &amp; Trigonometri, 8 Dalil, Garis Singgung &amp; Luas $\\Delta$).',
+        bagian1Stories: BAGIAN1_STORIES_BELAJAR,
+        bagian1Questions: BAGIAN1_QUESTIONS,
+        bagian2Options: BAGIAN2_OPTIONS,
+        bagian2Questions: BAGIAN2_QUESTIONS,
+        bagian3Questions: BAGIAN3_QUESTIONS
+      },
+      simulasi: {
+        label: 'Paket Simulasi UAS (Timer 120 Menit)',
+        dashB1Desc: '10 rumpang dalam 2 studi kasus kontekstual (Sistem Pendingin Server &amp; Peluncuran Roket Air).',
+        dashB3Desc: '5 soal mendalam (Tarif Listrik 2 Parameter, Reaktor Hidroponik, 8 Dalil, Garis Singgung Sejajar &amp; Luas $\\Delta$).',
+        bagian1Stories: BAGIAN1_STORIES_SIMULASI,
+        bagian1Questions: BAGIAN1_QUESTIONS_SIMULASI,
+        bagian2Options: BAGIAN2_OPTIONS_SIMULASI,
+        bagian2Questions: BAGIAN2_QUESTIONS_SIMULASI,
+        bagian3Questions: BAGIAN3_QUESTIONS_SIMULASI
+      }
+    };
+
+    function getActiveMode() {
+      return appState && appState.student && appState.student.mode === 'simulasi' ? 'simulasi' : 'belajar';
+    }
+
+    function getActiveQuestionSet() {
+      return QUESTION_SETS[getActiveMode()];
+    }
+
+    function getActiveBagian1() {
+      return getActiveQuestionSet().bagian1Questions;
+    }
+
+    function getActiveBagian2Options() {
+      return getActiveQuestionSet().bagian2Options;
+    }
+
+    function getActiveBagian2() {
+      return getActiveQuestionSet().bagian2Questions;
+    }
+
+    function getActiveBagian3() {
+      return getActiveQuestionSet().bagian3Questions;
+    }
+
+    // 5. STATE MANAGEMENT & DETERMINISTIC STUDENT SESSION ID (TERPISAH PER MODE)
+    function buildStudentSessionId(kelas, noAbsen, mode = 'belajar') {
       if (!ALLOWED_CLASSES.includes(kelas) || !noAbsen) {
         return `uas_xii_temp_${Date.now()}`;
       }
       const paddedAbsen = String(parseInt(noAbsen, 10)).padStart(2, '0');
-      return `${kelas.toLowerCase()}_absen_${paddedAbsen}`;
+      const modeSuffix = mode === 'simulasi' ? '_simulasi_b' : '';
+      return `${kelas.toLowerCase()}_absen_${paddedAbsen}${modeSuffix}`;
     }
 
     function getDefaultState() {
@@ -1769,15 +1779,20 @@
     let timerIntervalId = null;
     let supabaseSyncTimeoutId = null;
 
-    function loadStateFromStorage() {
+    function getModeStorageKey(mode) {
+      const m = mode === 'simulasi' ? 'simulasi' : 'belajar';
+      return `${STORAGE_KEY}_${m}`;
+    }
+
+    function readStateForMode(mode) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
+        const raw = localStorage.getItem(getModeStorageKey(mode));
+        if (!raw) return null;
         const parsed = JSON.parse(raw);
-        appState = {
+        return {
           ...getDefaultState(),
           ...parsed,
-          student: { ...getDefaultState().student, ...(parsed.student || {}) },
+          student: { ...getDefaultState().student, ...(parsed.student || {}), mode: mode === 'simulasi' ? 'simulasi' : 'belajar' },
           timer: { ...getDefaultState().timer, ...(parsed.timer || {}) },
           answers: {
             bagian1: { ...((parsed.answers && parsed.answers.bagian1) || {}) },
@@ -1786,11 +1801,22 @@
             bagian3Rubric: { ...((parsed.answers && parsed.answers.bagian3Rubric) || {}) }
           }
         };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const lastMode = localStorage.getItem(`${STORAGE_KEY}_last_mode`) === 'simulasi' ? 'simulasi' : 'belajar';
+        const loaded = readStateForMode(lastMode);
+        if (!loaded) return;
+        appState = loaded;
         if (appState.student.kelas && !ALLOWED_CLASSES.includes(appState.student.kelas)) {
           appState.student.kelas = 'XII-1';
         }
         if (appState.student.kelas && appState.student.noAbsen) {
-          appState.sessionId = buildStudentSessionId(appState.student.kelas, appState.student.noAbsen);
+          appState.sessionId = buildStudentSessionId(appState.student.kelas, appState.student.noAbsen, appState.student.mode);
         }
         if (!VIEW_METADATA[appState.activeView]) {
           appState.activeView = 'dashboard';
@@ -1802,7 +1828,9 @@
 
     function saveStateToStorage() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const mode = appState.student && appState.student.mode === 'simulasi' ? 'simulasi' : 'belajar';
+        localStorage.setItem(`${STORAGE_KEY}_last_mode`, mode);
+        localStorage.setItem(getModeStorageKey(mode), JSON.stringify(appState));
       } catch (e) {
         console.warn('Gagal menyimpan state ke localStorage:', e);
       }
@@ -1849,7 +1877,7 @@
     }
 
     function isBagian1Correct(questionNo) {
-      const q = BAGIAN1_QUESTIONS.find((item) => item.no === questionNo);
+      const q = getActiveBagian1().find((item) => item.no === questionNo);
       if (!q) return false;
       const userRaw = appState.answers.bagian1[questionNo] || '';
       const normUser = normalizeAnswer(userRaw);
@@ -1858,7 +1886,7 @@
     }
 
     function isBagian2Correct(questionNo) {
-      const q = BAGIAN2_QUESTIONS.find((item) => item.no === questionNo);
+      const q = getActiveBagian2().find((item) => item.no === questionNo);
       if (!q) return false;
       const userChoice = (appState.answers.bagian2[questionNo] || '').trim().toUpperCase();
       return userChoice === q.correctOption;
@@ -1876,7 +1904,7 @@
         'Turunan Fungsi': { earned: 0, max: 50, correctItems: 0, totalItems: 10 }
       };
 
-      BAGIAN1_QUESTIONS.forEach((q) => {
+      getActiveBagian1().forEach((q) => {
         if (isBagian1Correct(q.no)) {
           b1Score += q.skor;
           b1CorrectCount += 1;
@@ -1885,7 +1913,7 @@
         }
       });
 
-      BAGIAN2_QUESTIONS.forEach((q) => {
+      getActiveBagian2().forEach((q) => {
         if (isBagian2Correct(q.no)) {
           b2Score += q.skor;
           b2CorrectCount += 1;
@@ -1894,7 +1922,7 @@
         }
       });
 
-      BAGIAN3_QUESTIONS.forEach((q) => {
+      getActiveBagian3().forEach((q) => {
         let qEarned = 0;
         q.rubricItems.forEach((r) => {
           if (appState.answers.bagian3Rubric[r.id]) {
@@ -1922,7 +1950,7 @@
         if ((appState.answers.bagian2[i] || '').trim() !== '') b2++;
       }
       let b3 = 0;
-      BAGIAN3_QUESTIONS.forEach((q) => {
+      getActiveBagian3().forEach((q) => {
         const hasSub = q.subQuestions.some(
           (sub) => (appState.answers.bagian3Text[`${q.no}_${sub.id}`] || '').trim() !== ''
         );
@@ -2077,6 +2105,13 @@
           document.getElementById('headerTimerText').textContent = 'Mode Belajar';
         }
       }
+
+      // Update Dashboard card descriptions per active package
+      const activeSet = getActiveQuestionSet();
+      const dashB1Desc = document.getElementById('dashB1Desc');
+      const dashB3Desc = document.getElementById('dashB3Desc');
+      if (dashB1Desc) dashB1Desc.innerHTML = activeSet.dashB1Desc;
+      if (dashB3Desc) dashB3Desc.innerHTML = activeSet.dashB3Desc;
 
       // Show/hide hints depending on mode
       const isSimulasi = appState.student.mode === 'simulasi';
@@ -2272,8 +2307,8 @@
       if (!isValid) return;
 
       const selectedMode = document.querySelector('input[name="modeLatihan"]:checked')?.value || 'belajar';
-      const newSessionId = buildStudentSessionId(kelas, noAbsenNum);
-      const switchedStudent = appState.sessionId && appState.sessionId !== newSessionId;
+      const newSessionId = buildStudentSessionId(kelas, noAbsenNum, selectedMode);
+      const switchedStudent = !appState.sessionId || appState.sessionId !== newSessionId;
       const modeChanged = appState.student.mode !== selectedMode;
 
       if (startLabel) startLabel.textContent = 'Memeriksa Progres Cloud...';
@@ -2281,12 +2316,13 @@
       const cloudRow = await fetchProgressFromSupabase(newSessionId);
 
       if (cloudRow) {
+        appState = getDefaultState();
         appState.sessionId = newSessionId;
         appState.student.nama = nama;
         appState.student.kelas = kelas;
         appState.student.noAbsen = String(noAbsenNum);
         appState.student.mode = selectedMode;
-        appState.student.startedAt = cloudRow.waktu_mulai || appState.student.startedAt || new Date().toISOString();
+        appState.student.startedAt = cloudRow.waktu_mulai || new Date().toISOString();
         appState.isSubmitted = Boolean(cloudRow.is_submitted);
         appState.answers = {
           bagian1: cloudRow.jawaban_bagian_1 || {},
@@ -2299,7 +2335,11 @@
           restoreBanner.classList.remove('hidden');
         }
       } else {
-        if (switchedStudent) {
+        // Cek hanya cache lokal untuk mode & sessionId yang sama; jika berbeda, mulai benar-benar kosong
+        const savedForTargetMode = readStateForMode(selectedMode);
+        if (savedForTargetMode && savedForTargetMode.sessionId === newSessionId) {
+          appState = savedForTargetMode;
+        } else {
           appState = getDefaultState();
         }
         appState.sessionId = newSessionId;
@@ -2331,7 +2371,7 @@
       }
 
       saveStateToStorage();
-      restoreBagian1Inputs();
+      renderBagian1Stories();
       renderBagian2Matching();
       renderBagian3Essays();
       if (startLabel) startLabel.textContent = 'Masuk ke Dashboard LMS';
@@ -2398,6 +2438,60 @@
     }
 
     // 12. RENDER & HANDLE BAGIAN I, II, III
+    function renderBagian1Stories() {
+      const container = document.getElementById('bagian1StoriesContainer');
+      if (!container) return;
+      const stories = getActiveQuestionSet().bagian1Stories;
+
+      container.innerHTML = stories.map((story) => {
+        const isPoli = story.theme === 'poli';
+        const wrapperCls = isPoli ? 'border-poli-200 bg-poli-50/40' : 'border-matriks-200 bg-matriks-50/40';
+        const headerBadgeCls = isPoli ? 'bg-poli-600' : 'bg-matriks-700';
+        const pointsCls = isPoli ? 'text-poli-900' : 'text-matriks-900';
+        const qBadgeCls = isPoli ? 'bg-poli-50 text-poli-900 border-poli-200' : 'bg-matriks-50 text-matriks-900 border-matriks-200';
+        const hintBtnCls = isPoli ? 'text-poli-600 hover:text-poli-900' : 'text-matriks-700 hover:text-matriks-900';
+
+        const qHtml = story.questions.map((q) => {
+          const savedVal = escapeHtml(appState.answers.bagian1[q.no] || '');
+          const extraWidth = q.wideInput ? ' !max-w-[14rem]' : '';
+          return `
+            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md ${qBadgeCls} border text-xs font-mono font-bold">
+                  Nomor ${q.no} &bull; ${q.level} &bull; 2 Poin
+                </span>
+                <button type="button" onclick="toggleHint(${q.no})" class="hint-btn text-xs font-bold ${hintBtnCls} underline">
+                  Petunjuk (Hint)
+                </button>
+              </div>
+              <p class="leading-loose">
+                ${q.prefixHtml}
+                <input id="input-q${q.no}" type="text" inputmode="${q.inputmode || 'text'}" placeholder="${q.placeholder}" value="${savedVal}" aria-label="Jawaban Nomor ${q.no}" oninput="handleBagian1Input(${q.no}, this.value)" class="lkpd-inline-input${extraWidth}" />${q.suffixHtml || ''}
+              </p>
+              <div id="hint-${q.no}" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+                <strong>Petunjuk No. ${q.no}:</strong> ${q.hint}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="mt-6 rounded-2xl border ${wrapperCls} p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg ${headerBadgeCls} text-white text-xs font-bold">
+                ${story.badgeText}
+              </span>
+              <span class="text-xs font-mono font-bold ${pointsCls} tabular-nums">${story.pointsText}</span>
+            </div>
+            <div class="text-sm sm:text-base text-slate-800 space-y-4 leading-relaxed">
+              ${story.introHtml}
+              ${qHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function restoreBagian1Inputs() {
       for (let i = 1; i <= 10; i++) {
         const el = document.getElementById(`input-q${i}`);
@@ -2428,15 +2522,17 @@
     function renderBagian2Matching() {
       const qContainer = document.getElementById('matchingQuestionsContainer');
       const optContainer = document.getElementById('matchingOptionsList');
+      const options = getActiveBagian2Options();
+      const questions = getActiveBagian2();
 
-      optContainer.innerHTML = BAGIAN2_OPTIONS.map((opt) => `
+      optContainer.innerHTML = options.map((opt) => `
         <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-brand-200/80 shadow-sm">
           <span class="w-8 h-8 rounded-lg bg-brand-700 text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">${opt.code}</span>
           <div class="text-sm font-bold text-slate-900 overflow-x-auto">${opt.labelLatex}</div>
         </div>
       `).join('');
 
-      qContainer.innerHTML = BAGIAN2_QUESTIONS.map((q) => {
+      qContainer.innerHTML = questions.map((q) => {
         const currentVal = appState.answers.bagian2[q.no] || '';
         return `
           <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3.5 shadow-sm">
@@ -2455,7 +2551,7 @@
                 ${currentVal ? `<span class="text-xs font-mono font-bold text-brand-700">Terpilih: Pilihan ${currentVal}</span>` : `<span class="text-xs text-slate-500">Belum dipilih</span>`}
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                ${BAGIAN2_OPTIONS.map((opt) => {
+                ${options.map((opt) => {
                   const isSelected = currentVal === opt.code;
                   const btnClass = isSelected
                     ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
@@ -2503,7 +2599,7 @@
 
     function renderBagian3Essays() {
       const container = document.getElementById('essayQuestionsContainer');
-      container.innerHTML = BAGIAN3_QUESTIONS.map((q) => `
+      container.innerHTML = getActiveBagian3().map((q) => `
         <div class="p-4 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -2619,7 +2715,7 @@
     function buildSupabasePayload() {
       const scores = calculateScores();
       const absenNum = parseInt(appState.student.noAbsen, 10) || 0;
-      const sessionId = appState.sessionId || buildStudentSessionId(appState.student.kelas, absenNum);
+      const sessionId = appState.sessionId || buildStudentSessionId(appState.student.kelas, absenNum, appState.student.mode);
       return {
         session_id: sessionId,
         nama_lengkap: appState.student.nama,
@@ -2645,7 +2741,7 @@
     async function syncSubmissionToSupabase(silentMode = false) {
       if (!hasValidStudentIdentity()) return false;
       if (!appState.sessionId) {
-        appState.sessionId = buildStudentSessionId(appState.student.kelas, appState.student.noAbsen);
+        appState.sessionId = buildStudentSessionId(appState.student.kelas, appState.student.noAbsen, appState.student.mode);
         saveStateToStorage();
       }
       updateSupabaseStatusUI('loading', 'Menyimpan data isian & skor ke Supabase...');
@@ -2775,7 +2871,7 @@
       renderPrintOfficialReport();
 
       const rubricContainer = document.getElementById('selfAssessmentRubricContainer');
-      rubricContainer.innerHTML = BAGIAN3_QUESTIONS.map((q) => {
+      rubricContainer.innerHTML = getActiveBagian3().map((q) => {
         const earnedForQ = q.rubricItems.reduce((acc, r) => acc + (appState.answers.bagian3Rubric[r.id] ? r.points : 0), 0);
         return `
           <div class="p-4 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-4 print-break-inside-avoid">
@@ -2816,7 +2912,7 @@
       }).join('');
 
       const objContainer = document.getElementById('objectiveSolutionsContainer');
-      const b1Html = BAGIAN1_QUESTIONS.map((q) => {
+      const b1Html = getActiveBagian1().map((q) => {
         const userAns = (appState.answers.bagian1[q.no] || '').trim();
         const correct = isBagian1Correct(q.no);
         const badgeClass = correct ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-red-100 text-red-900 border-red-300';
@@ -2837,7 +2933,7 @@
         `;
       }).join('');
 
-      const b2Html = BAGIAN2_QUESTIONS.map((q) => {
+      const b2Html = getActiveBagian2().map((q) => {
         const userAns = (appState.answers.bagian2[q.no] || '').trim();
         const correct = isBagian2Correct(q.no);
         const badgeClass = correct ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-red-100 text-red-900 border-red-300';
@@ -2875,7 +2971,7 @@
       const predikat = getReadinessPredicate(scores.totalScore);
 
       // Tabel Rekap Bagian I (No. 1-10)
-      const b1Rows = BAGIAN1_QUESTIONS.map((q) => {
+      const b1Rows = getActiveBagian1().map((q) => {
         const userAns = (appState.answers.bagian1[q.no] || '').trim();
         const ok = isBagian1Correct(q.no);
         return `
@@ -2890,7 +2986,7 @@
       }).join('');
 
       // Tabel Rekap Bagian II (No. 11-15)
-      const b2Rows = BAGIAN2_QUESTIONS.map((q) => {
+      const b2Rows = getActiveBagian2().map((q) => {
         const userAns = (appState.answers.bagian2[q.no] || '').trim();
         const ok = isBagian2Correct(q.no);
         return `
@@ -2905,7 +3001,7 @@
       }).join('');
 
       // Tabel Rekap Bagian III (No. 16-20)
-      const b3Rows = BAGIAN3_QUESTIONS.map((q) => {
+      const b3Rows = getActiveBagian3().map((q) => {
         const earned = q.rubricItems.reduce((acc, r) => acc + (appState.answers.bagian3Rubric[r.id] ? r.points : 0), 0);
         const filledCount = q.subQuestions.filter((sub) => (appState.answers.bagian3Text[`${q.no}_${sub.id}`] || '').trim() !== '').length;
         const checkedCount = q.rubricItems.filter((r) => appState.answers.bagian3Rubric[r.id]).length;
@@ -3073,7 +3169,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadStateFromStorage();
       renderKisiKisiTable();
-      restoreBagian1Inputs();
+      renderBagian1Stories();
       renderBagian2Matching();
       renderBagian3Essays();
 
