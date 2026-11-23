@@ -352,6 +352,16 @@
           </svg>
           <span>Cetak Bukti PDF</span>
         </div>
+        <button
+          type="button"
+          onclick="openTeacherRecapModal()"
+          class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sidebar-900 hover:bg-sidebar-800 border border-sidebar-700 text-[11px] font-bold text-amber-200 transition"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+          <span>Rekap Guru</span>
+        </button>
       </div>
     </div>
 
@@ -627,6 +637,19 @@
           <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-sidebar-800 text-slate-300">20</span>
         </button>
 
+        <button
+          type="button"
+          data-lms-view="rumus"
+          onclick="navigateLMS('rumus')"
+          class="lms-nav-item belajar-only w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition text-left"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span class="flex-1 truncate">Ringkasan Rumus</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-200 border border-amber-400/30">Belajar</span>
+        </button>
+
         <div class="px-3 pt-4 pb-1 text-[11px] font-bold text-slate-400 tracking-wide">
           MODUL LATIHAN PARALEL
         </div>
@@ -689,21 +712,37 @@
       </nav>
 
       <!-- Sidebar Footer Actions -->
-      <div class="p-3.5 border-t border-sidebar-800 space-y-2.5">
+      <div class="p-3.5 border-t border-sidebar-800 space-y-2">
         <div class="px-2 text-[11px] text-brand-200/80 leading-snug">
           <div class="text-slate-400">Guru Pengampu:</div>
           <div class="font-bold text-white">Bernadet Intan Dewi Safitri, S.Pd</div>
         </div>
         <button
           type="button"
-          onclick="logoutToLoginScreen()"
-          class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-sidebar-900 hover:bg-sidebar-800 border border-sidebar-700 text-xs font-bold text-brand-100 transition"
+          onclick="openSubmitConfirmModal()"
+          class="sm:hidden w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-xs font-bold text-white transition shadow-sm"
         >
-          <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Keluar / Ganti Murid</span>
+          <span>Selesai &amp; Kumpulkan</span>
         </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="openTeacherRecapModal()"
+            class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-sidebar-900 hover:bg-sidebar-800 border border-sidebar-700 text-[11px] font-bold text-amber-200 transition"
+          >
+            <span>Rekap Guru</span>
+          </button>
+          <button
+            type="button"
+            onclick="logoutToLoginScreen()"
+            class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-sidebar-900 hover:bg-sidebar-800 border border-sidebar-700 text-[11px] font-bold text-brand-100 transition"
+          >
+            <span>Ganti Murid</span>
+          </button>
+        </div>
       </div>
     </aside>
 
@@ -749,7 +788,7 @@
           <!-- Quick Submit CTA -->
           <button
             type="button"
-            onclick="submitAndOpenResults()"
+            onclick="openSubmitConfirmModal()"
             class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition shadow-sm"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -762,6 +801,21 @@
 
       <!-- Workspace Content Views -->
       <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Quick Question Navigator Bar (1-20) — Visible on Bagian I, II, III -->
+        <div id="quickQuestionNavigator" class="hidden mb-5 bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-card no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-slate-800">Navigasi Cepat Soal (1–20)</span>
+              <span id="quickNavModeBadge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-brand-50 text-brand-800 border border-brand-200">Paket Latihan</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Terjawab</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>Kosong</span>
+            </div>
+          </div>
+          <div id="quickNavButtons" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
 
         <!-- ========================================== -->
         <!-- VIEW 1: LMS DASHBOARD RINGKASAN            -->
@@ -975,13 +1029,115 @@
                     <th class="py-3.5 px-4 w-16 text-center">No.</th>
                     <th class="py-3.5 px-4 w-44">Topik Materi</th>
                     <th class="py-3.5 px-4 w-36">Bentuk Soal</th>
-                    <th class="py-3.5 px-4">Indikator Kompetensi &amp; Konteks Latihan Paralel</th>
+                    <th class="py-3.5 px-4">Indikator Kompetensi &amp; Ruang Lingkup Materi</th>
                     <th class="py-3.5 px-4 w-20 text-center">Level</th>
                     <th class="py-3.5 px-4 w-24 text-center">Bobot</th>
                   </tr>
                 </thead>
                 <tbody id="kisiKisiTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 2B: RINGKASAN RUMUS (MODE BELAJAR)    -->
+        <!-- ========================================== -->
+        <section id="view-rumus" class="hidden space-y-6 no-print">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-card space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-200">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold mb-2">
+                  Khusus Mode Belajar (Otomatis Tersembunyi saat Simulasi UAS)
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Ringkasan Rumus Cepat UAS — Kelas XII
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Intisari rumus penting <strong>Limit Fungsi</strong> dan <strong>Turunan Fungsi Aljabar</strong> yang paling sering keluar di UAS.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="navigateLMS('bagian1')"
+                class="self-stretch md:self-auto px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition shrink-0 text-center min-h-[44px]"
+              >
+                Langsung Latihan Soal
+              </button>
+            </div>
+
+            <!-- Kartu Rumus 1: Limit Fungsi -->
+            <div class="rounded-2xl border border-poli-200 bg-poli-50/40 p-4 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-lg bg-poli-600 text-white text-xs font-bold">
+                  1. Limit Fungsi (Bobot 50% UAS)
+                </span>
+                <span class="text-xs font-mono font-bold text-poli-900">Aljabar &bull; Kontinu &bull; Asimtot &bull; Trigonometri</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-slate-800">
+                <div class="p-4 rounded-xl bg-white border border-poli-200/80 space-y-1.5">
+                  <div class="font-extrabold text-poli-900 text-xs uppercase tracking-wide">Syarat Kekontinuan di $x = c$</div>
+                  <p>Fungsi $f(x)$ kontinu di $x = c$ jika dan hanya jika:</p>
+                  <div class="overflow-x-auto">$$\lim_{x \to c^-} f(x) = f(c) = \lim_{x \to c^+} f(x)$$</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-poli-200/80 space-y-1.5">
+                  <div class="font-extrabold text-poli-900 text-xs uppercase tracking-wide">Lubang vs Asimtot Tegak &amp; Datar</div>
+                  <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm">
+                    <li><strong>Lubang (dapat dihapus):</strong> Pembuat nol penyebut yang faktornya bisa dicoret dengan pembilang ($\lim$ ada / berhingga).</li>
+                    <li><strong>Asimtot Tegak ($x = a$):</strong> Penyebut $= 0$, pembilang $\neq 0$ ($\lim = \pm\infty$).</li>
+                    <li><strong>Asimtot Datar ($y = L$):</strong> Diperoleh dari $L = \lim_{x \to \infty} f(x)$.</li>
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-poli-200/80 space-y-1.5">
+                  <div class="font-extrabold text-poli-900 text-xs uppercase tracking-wide">Limit Tak Hingga ($\infty - \infty$)</div>
+                  <p>Untuk $\lim_{x \to \infty} \left(\sqrt{ax^2 + bx + c} - \sqrt{px^2 + qx + r}\right)$:</p>
+                  <div class="overflow-x-auto">$$\text{Jika } a = p \implies \text{Nilai Limit} = \frac{b - q}{2\sqrt{a}}$$</div>
+                  <p class="text-xs text-slate-500">Tip: Ubah $(mx + n)$ menjadi $\sqrt{(mx + n)^2}$ terlebih dahulu.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-poli-200/80 space-y-1.5">
+                  <div class="font-extrabold text-poli-900 text-xs uppercase tracking-wide">Limit Trigonometri &amp; Identitas Kunci</div>
+                  <div class="overflow-x-auto text-xs sm:text-sm space-y-1">
+                    <div>$$\lim_{x \to 0} \frac{\sin ax}{bx} = \lim_{x \to 0} \frac{\tan ax}{bx} = \frac{a}{b}$$</div>
+                    <div>$$1 - \cos ax = 2\sin^2\left(\frac{a}{2}x\right)$$</div>
+                    <div>$$\cos A - \cos B = -2\sin\left(\frac{A+B}{2}\right)\sin\left(\frac{A-B}{2}\right)$$</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Rumus 2: Turunan Fungsi Aljabar -->
+            <div class="rounded-2xl border border-matriks-200 bg-matriks-50/40 p-4 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-lg bg-matriks-700 text-white text-xs font-bold">
+                  2. Turunan Fungsi Aljabar (Bobot 50% UAS)
+                </span>
+                <span class="text-xs font-mono font-bold text-matriks-900">8 Dalil &bull; Rantai &bull; Singgung &amp; Normal</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-slate-800">
+                <div class="p-4 rounded-xl bg-white border border-matriks-200/80 space-y-1.5">
+                  <div class="font-extrabold text-matriks-900 text-xs uppercase tracking-wide">Dalil Perkalian, Pembagian &amp; Rantai</div>
+                  <div class="overflow-x-auto text-xs sm:text-sm space-y-1">
+                    <div>$(u \cdot v)' = u'v + uv'$</div>
+                    <div>$$\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$$</div>
+                    <div>$\dfrac{d}{dx}\left([u(x)]^n\right) = n[u(x)]^{n-1} \cdot u'(x)$</div>
+                    <div>$\dfrac{d}{dx}\left(\sqrt{u}\right) = \dfrac{u'}{2\sqrt{u}}$</div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-matriks-200/80 space-y-1.5">
+                  <div class="font-extrabold text-matriks-900 text-xs uppercase tracking-wide">Garis Singgung, Garis Normal &amp; Gradien</div>
+                  <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm">
+                    <li>Gradien garis singgung di $(x_1, y_1)$: $m_s = f'(x_1)$</li>
+                    <li><strong>Sejajar</strong> garis $m_1$: $m_s = m_1$ &nbsp;|&nbsp; <strong>Tegak lurus</strong>: $m_s \cdot m_1 = -1$</li>
+                    <li>Gradien garis normal: $m_n = -\dfrac{1}{m_s}$</li>
+                    <li>Persamaan garis: $y - y_1 = m(x - x_1)$</li>
+                    <li>Potong sumbu-X $\implies y = 0$ &nbsp;|&nbsp; Potong sumbu-Y $\implies x = 0$</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1121,7 +1277,7 @@
               </button>
               <button
                 type="button"
-                onclick="submitAndOpenResults()"
+                onclick="openSubmitConfirmModal()"
                 class="px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-extrabold transition flex items-center justify-center gap-2 shadow-sm min-h-[48px]"
               >
                 <span>Selesai &amp; Kumpulkan Jawaban</span>
@@ -1201,6 +1357,17 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
                     </svg>
                     <span>Cetak / Simpan PDF</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="resetCurrentSession()"
+                    class="px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 min-h-[44px]"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                    <span>Ulangi Sesi</span>
                   </button>
                 </div>
               </div>
@@ -1307,6 +1474,119 @@
     </div>
   </div>
 
+  <!-- =================================================================== -->
+  <!-- MODAL 1: KONFIRMASI PENGUMPULAN & CEK SOAL KOSONG                   -->
+  <!-- =================================================================== -->
+  <div id="submitConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sidebar-950/70 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-elevated p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="submitModalTitle" class="text-lg font-extrabold text-slate-900">Konfirmasi Pengumpulan Jawaban</h3>
+          <p id="submitModalSubtitle" class="text-xs sm:text-sm text-slate-600 mt-0.5">Periksa kembali kelengkapan jawabanmu sebelum mengumpulkan.</p>
+        </div>
+        <button type="button" onclick="closeSubmitConfirmModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div id="submitModalStats" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800"></div>
+      <div id="submitModalUnanswered" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-2"></div>
+
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeSubmitConfirmModal()" class="px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold transition min-h-[44px]">
+          Periksa Kembali
+        </button>
+        <button type="button" onclick="confirmSubmitAndOpenResults()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-extrabold transition shadow-sm min-h-[44px]">
+          Ya, Kumpulkan &amp; Lihat Hasil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: DASHBOARD REKAP NILAI GURU (DILINDUNGI PIN)                -->
+  <!-- =================================================================== -->
+  <div id="teacherRecapModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-sidebar-950/75 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+    <div class="w-full max-w-5xl max-h-[90vh] bg-white rounded-2xl border border-slate-200 shadow-elevated flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 bg-sidebar-950 text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 id="teacherModalTitle" class="text-base sm:text-lg font-extrabold">Dashboard Rekap Nilai Guru — Kelas XII</h3>
+          <p class="text-xs text-brand-200">Data live dari tabel Supabase <code class="font-mono text-amber-200">hasil_latihan_uas_xii</code></p>
+        </div>
+        <button type="button" onclick="closeTeacherRecapModal()" class="p-2 rounded-lg text-brand-100 hover:bg-sidebar-800" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="teacherPinGate" class="p-6 sm:p-8 max-w-md mx-auto w-full space-y-4">
+        <div class="text-center">
+          <div class="text-base font-extrabold text-slate-900">Masukkan PIN Guru</div>
+          <p class="text-xs text-slate-600 mt-1">Halaman ini khusus untuk Guru Pengampu melihat rekap pengerjaan siswa XII-1 dan XII-2.</p>
+        </div>
+        <form onsubmit="handleTeacherPinSubmit(event)" class="space-y-3">
+          <input id="inputTeacherPin" type="password" placeholder="Masukkan PIN Guru" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-600 text-center font-mono font-bold text-base" />
+          <p id="teacherPinError" class="hidden text-xs font-bold text-red-700 text-center">PIN salah. Silakan coba lagi.</p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">
+            Buka Rekap Nilai
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Teacher Dashboard -->
+      <div id="teacherDashboardBody" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="teacherFilterKelas" onchange="renderTeacherRecapTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="ALL">Semua Kelas</option>
+              <option value="XII-1">Kelas XII-1</option>
+              <option value="XII-2">Kelas XII-2</option>
+            </select>
+            <select id="teacherFilterMode" onchange="renderTeacherRecapTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="ALL">Semua Mode</option>
+              <option value="belajar">Mode Belajar</option>
+              <option value="simulasi">Simulasi UAS</option>
+            </select>
+            <select id="teacherFilterStatus" onchange="renderTeacherRecapTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="ALL">Semua Status</option>
+              <option value="submitted">Sudah Kumpul</option>
+              <option value="draft">Sedang Mengerjakan</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="loadTeacherRecapData()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition">Refresh</button>
+            <button type="button" onclick="downloadTeacherCsv()" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">Ekspor CSV (Excel)</button>
+          </div>
+        </div>
+
+        <div id="teacherSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="teacherStatusInfo" class="text-xs font-semibold text-slate-500"></div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 font-extrabold text-slate-700">
+                <th class="py-2.5 px-3">Absen</th>
+                <th class="py-2.5 px-3">Nama</th>
+                <th class="py-2.5 px-3">Kelas</th>
+                <th class="py-2.5 px-3">Mode</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3 text-center">Bag I</th>
+                <th class="py-2.5 px-3 text-center">Bag II</th>
+                <th class="py-2.5 px-3 text-center">Bag III</th>
+                <th class="py-2.5 px-3 text-center">Limit</th>
+                <th class="py-2.5 px-3 text-center">Turunan</th>
+                <th class="py-2.5 px-3 text-center">Total</th>
+                <th class="py-2.5 px-3">Update</th>
+              </tr>
+            </thead>
+            <tbody id="teacherRecapTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ========================================== -->
   <!-- APPLICATION DATA & JAVASCRIPT LOGIC        -->
   <!-- ========================================== -->
@@ -1314,6 +1594,7 @@
     const STORAGE_KEY = 'kisi_uas_math_lanjut_xii_v2';
     const ALLOWED_CLASSES = ['XII-1', 'XII-2'];
     const EXAM_DURATION_SECONDS = 120 * 60; // 120 minutes
+    const TEACHER_PIN = 'DB2026';
 
     // Konfigurasi Supabase REST API (anon key bersifat publik & dilindungi RLS)
     const SUPABASE_CONFIG = {
@@ -1330,6 +1611,10 @@
       kisikisi: {
         title: 'Kisi-Kisi UAS (20 Soal)',
         subtitle: 'Peta indikator kompetensi, level kognitif, dan bobot poin resmi Kelas XII'
+      },
+      rumus: {
+        title: 'Ringkasan Rumus Cepat UAS',
+        subtitle: 'Intisari rumus Limit Fungsi & Turunan Fungsi Aljabar (khusus Mode Belajar)'
       },
       bagian1: {
         title: 'Bagian I — Isian Singkat LKPD (No. 1–10)',
@@ -1349,28 +1634,28 @@
       }
     };
 
-    // 1. DATA KISI-KISI UAS (20 BUTIR SOAL — KELAS XII)
+    // 1. DATA KISI-KISI UAS (20 BUTIR SOAL — KELAS XII, NETRAL TANPA BOCORAN SOAL)
     const KISI_KISI_DATA = [
-      { no: 1, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan nilai limit fungsi aljabar bentuk tak tentu $0/0$ dengan pemfaktoran pada pemodelan kejernihan air kolam.', konteks: 'Studi Kasus 1: Limit aljabar $\\lim_{t \\to 4} \\frac{t^2 - 16}{t - 4}$', level: 'L1', skor: 2 },
-      { no: 2, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan nilai konstanta syarat kekontinuan fungsi sepotong-potong pada suatu titik.', konteks: 'Studi Kasus 1: Syarat kontinu $P(t)$ di $t = 4$ untuk mencari parameter $m$', level: 'L2', skor: 2 },
-      { no: 3, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menghitung nilai limit fungsi rasional di ketakhinggaan ($t \\to \\infty$) dan mengaitkannya dengan asimtot datar.', konteks: 'Studi Kasus 1: Kadar oksigen jangka panjang $\\lim_{t \\to \\infty} \\frac{60t + 15}{2t - 6}$', level: 'L2', skor: 2 },
-      { no: 4, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan persamaan asimtot tegak dari suatu fungsi rasional kontekstual.', konteks: 'Studi Kasus 1: Asimtot tegak fungsi $K(t) = \\frac{60t + 15}{2t - 6}$', level: 'L1', skor: 2 },
-      { no: 5, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menghitung nilai limit fungsi trigonometri dasar bentuk $\\frac{\\tan ax - \\sin bx}{cx}$ saat $x \\to 0$.', konteks: 'Studi Kasus 1: Faktor gelombang $F = \\lim_{x \\to 0} \\frac{\\tan 9x - \\sin 3x}{2x}$', level: 'L2', skor: 2 },
-      { no: 6, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan fungsi turunan pertama dari fungsi polinomial berderajat tiga menggunakan dalil dasar turunan.', konteks: 'Studi Kasus 2: Kecepatan vertikal drone $v(t) = h\'(t)$ dari $h(t) = 2t^3 - 9t^2 + 12t + 5$', level: 'L1', skor: 2 },
-      { no: 7, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menghitung nilai turunan pertama (laju perubahan sesaat) fungsi polinomial pada waktu tertentu.', konteks: 'Studi Kasus 2: Evaluasi kecepatan vertikal drone $v(3)$', level: 'L1', skor: 2 },
-      { no: 8, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan nilai turunan pertama fungsi komposisi pangkat menggunakan aturan rantai.', konteks: 'Studi Kasus 2: Laju pemakaian energi $D\'(2)$ dari $D(x) = (3x - 5)^3$', level: 'L2', skor: 2 },
-      { no: 9, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan gradien garis singgung kurva parabola pada suatu titik singgung menggunakan turunan pertama.', konteks: 'Studi Kasus 2: Gradien garis singgung $y = x^2 + 2x - 5$ di $Q(1, -2)$', level: 'L2', skor: 2 },
-      { no: 10, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan gradien garis normal kurva yang tegak lurus terhadap garis singgung di suatu titik.', konteks: 'Studi Kasus 2: Gradien garis normal $m_n = -1/m_s$ di titik $Q(1, -2)$', level: 'L2', skor: 2 },
-      { no: 11, topik: 'Limit Fungsi', bentuk: 'Menjodohkan', indikator: 'Menghitung nilai limit fungsi aljabar bentuk akar melalui perkalian sekawan atau pemfaktoran.', konteks: 'Nilai dari $\\lim_{x \\to 9} \\frac{x - 9}{\\sqrt{x} - 3}$', level: 'L2', skor: 4 },
-      { no: 12, topik: 'Limit Fungsi', bentuk: 'Menjodohkan', indikator: 'Menghitung nilai limit fungsi trigonometri yang memuat bentuk $1 - \\cos ax$ menggunakan identitas sudut rangkap.', konteks: 'Nilai dari $\\lim_{x \\to 0} \\frac{1 - \\cos 6x}{3x \\cdot \\sin 2x}$', level: 'L2', skor: 4 },
-      { no: 13, topik: 'Limit Fungsi', bentuk: 'Menjodohkan', indikator: 'Menghitung nilai limit di tak hingga bentuk tak tentu $\\infty - \\infty$ pada selisih bentuk akar kuadrat.', konteks: 'Nilai dari $\\lim_{x \\to \\infty} \\left(\\sqrt{9x^2 + 6x + 5} - (3x + 4)\\right)$', level: 'L2', skor: 4 },
-      { no: 14, topik: 'Turunan Fungsi', bentuk: 'Menjodohkan', indikator: 'Menentukan nilai turunan pertama dari hasil kali dua fungsi aljabar pada titik tertentu menggunakan dalil perkalian.', konteks: 'Nilai $f\'(1)$ dari $f(x) = (x^2 + 2)(2x - 3)$', level: 'L2', skor: 4 },
-      { no: 15, topik: 'Turunan Fungsi', bentuk: 'Menjodohkan', indikator: 'Menentukan nilai turunan pertama dari hasil bagi dua fungsi aljabar pada titik tertentu menggunakan dalil pembagian.', konteks: 'Nilai $g\'(-1)$ dari $g(x) = \\frac{3x - 1}{x + 2}$', level: 'L2', skor: 4 },
-      { no: 16, topik: 'Limit Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menganalisis kekontinuan fungsi sepotong-potong dengan dua parameter ($p, q$) pada dua titik batas serta menghitung nilainya secara kontekstual.', konteks: 'Biaya paket data fleksibel $T(x)$ kontinu di $x = 3$ GB dan $x = 6$ GB', level: 'L3', skor: 14 },
-      { no: 17, topik: 'Limit Fungsi', bentuk: 'Uraian HOTS', indikator: 'Membedakan lubang (diskontinuitas dapat dihapus) dan asimtot tegak, memaknai asimtot datar secara kontekstual, serta menyelesaikan limit selisih kosinus.', konteks: 'Konsentrasi larutan obat $K(t) = \\frac{4t^2 - 4t - 8}{t^2 - 3t + 2}$ &amp; limit selisih kosinus', level: 'L3', skor: 14 },
-      { no: 18, topik: 'Turunan Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menggunakan kombinasi dalil perkalian, dalil pembagian, dan aturan rantai untuk menentukan turunan fungsi aljabar bentuk akar dan pangkat pecahan.', konteks: 'Turunan $f(x) = (x^2 + 2x)\\sqrt{3x + 4}$ dan $g(x) = \\left(\\frac{2x - 1}{x + 1}\\right)^3$', level: 'L3', skor: 10 },
-      { no: 19, topik: 'Turunan Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menentukan titik singgung, persamaan garis singgung, dan garis normal suatu kurva kubik yang tegak lurus terhadap garis lurus tertentu.', konteks: 'Lintasan roller coaster $y = x^3 - 6x^2 + 3x + 10$ tegak lurus $x + 3y - 6 = 0$', level: 'L3', skor: 10 },
-      { no: 20, topik: 'Turunan Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menentukan persamaan garis singgung, garis normal, titik potong terhadap sumbu-Y, dan luas segitiga yang dibentuknya.', konteks: 'Kurva parabola $y = \\frac{1}{2}x^2 - 2x + 8$ di titik $P(4, 8)$ dan luas $\\Delta PQR$', level: 'L3', skor: 12 }
+      { no: 1, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan nilai limit fungsi aljabar bentuk tak tentu $0/0$ dengan pemfaktoran pada studi kasus terapan.', konteks: 'Submateri: Limit Fungsi Aljabar (Pemfaktoran)', level: 'L1', skor: 2 },
+      { no: 2, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan nilai konstanta syarat kekontinuan fungsi sepotong-potong pada suatu titik.', konteks: 'Submateri: Kekontinuan Fungsi Sepotong-potong', level: 'L2', skor: 2 },
+      { no: 3, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menghitung nilai limit fungsi rasional di ketakhinggaan ($t \\to \\infty$) dan mengaitkannya dengan asimtot datar.', konteks: 'Submateri: Limit di Tak Hingga & Asimtot Datar', level: 'L2', skor: 2 },
+      { no: 4, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan persamaan asimtot tegak dari suatu fungsi rasional kontekstual.', konteks: 'Submateri: Asimtot Tegak Fungsi Rasional', level: 'L1', skor: 2 },
+      { no: 5, topik: 'Limit Fungsi', bentuk: 'Isian Singkat', indikator: 'Menghitung nilai limit fungsi trigonometri dasar bentuk $\\frac{\\tan ax \\pm \\sin bx}{cx}$ saat $x \\to 0$.', konteks: 'Submateri: Limit Fungsi Trigonometri Dasar', level: 'L2', skor: 2 },
+      { no: 6, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan fungsi turunan pertama dari fungsi polinomial berderajat tiga menggunakan dalil dasar turunan.', konteks: 'Submateri: Dalil Dasar Turunan Polinomial', level: 'L1', skor: 2 },
+      { no: 7, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menghitung nilai turunan pertama (laju perubahan sesaat) fungsi polinomial pada waktu tertentu.', konteks: 'Submateri: Nilai Turunan Sesaat (Kecepatan)', level: 'L1', skor: 2 },
+      { no: 8, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan nilai turunan pertama fungsi komposisi pangkat menggunakan aturan rantai.', konteks: 'Submateri: Dalil Aturan Rantai Fungsi Pangkat', level: 'L2', skor: 2 },
+      { no: 9, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan gradien garis singgung kurva parabola pada suatu titik singgung menggunakan turunan pertama.', konteks: 'Submateri: Gradien Garis Singgung Kurva', level: 'L2', skor: 2 },
+      { no: 10, topik: 'Turunan Fungsi', bentuk: 'Isian Singkat', indikator: 'Menentukan gradien garis normal kurva yang tegak lurus terhadap garis singgung di suatu titik.', konteks: 'Submateri: Gradien Garis Normal ($m_s \\cdot m_n = -1$)', level: 'L2', skor: 2 },
+      { no: 11, topik: 'Limit Fungsi', bentuk: 'Menjodohkan', indikator: 'Menghitung nilai limit fungsi aljabar bentuk akar melalui perkalian sekawan atau pemfaktoran.', konteks: 'Submateri: Limit Aljabar Bentuk Akar', level: 'L2', skor: 4 },
+      { no: 12, topik: 'Limit Fungsi', bentuk: 'Menjodohkan', indikator: 'Menghitung nilai limit fungsi trigonometri yang memuat bentuk $1 - \\cos ax$ menggunakan identitas sudut rangkap.', konteks: 'Submateri: Limit Trigonometri Sudut Rangkap', level: 'L2', skor: 4 },
+      { no: 13, topik: 'Limit Fungsi', bentuk: 'Menjodohkan', indikator: 'Menghitung nilai limit di tak hingga bentuk tak tentu $\\infty - \\infty$ pada selisih bentuk akar kuadrat.', konteks: 'Submateri: Limit Tak Hingga ($\\infty - \\infty$)', level: 'L2', skor: 4 },
+      { no: 14, topik: 'Turunan Fungsi', bentuk: 'Menjodohkan', indikator: 'Menentukan nilai turunan pertama dari hasil kali dua fungsi aljabar pada titik tertentu menggunakan dalil perkalian.', konteks: 'Submateri: Dalil Perkalian Turunan ($u\'v + uv\'$)', level: 'L2', skor: 4 },
+      { no: 15, topik: 'Turunan Fungsi', bentuk: 'Menjodohkan', indikator: 'Menentukan nilai turunan pertama dari hasil bagi dua fungsi aljabar pada titik tertentu menggunakan dalil pembagian.', konteks: 'Submateri: Dalil Pembagian Turunan ($\\frac{u\'v - uv\'}{v^2}$)', level: 'L2', skor: 4 },
+      { no: 16, topik: 'Limit Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menganalisis kekontinuan fungsi sepotong-potong dengan dua parameter pada dua titik batas serta menghitung nilainya secara kontekstual.', konteks: 'Submateri: Kekontinuan 2 Parameter (Kontekstual)', level: 'L3', skor: 14 },
+      { no: 17, topik: 'Limit Fungsi', bentuk: 'Uraian HOTS', indikator: 'Membedakan lubang (diskontinuitas dapat dihapus) dan asimtot tegak, memaknai asimtot datar secara kontekstual, serta menyelesaikan limit selisih kosinus.', konteks: 'Submateri: Lubang vs Asimtot Tegak, Asimtot Datar & Trigonometri Lanjut', level: 'L3', skor: 14 },
+      { no: 18, topik: 'Turunan Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menggunakan kombinasi dalil perkalian, dalil pembagian, dan aturan rantai untuk menentukan turunan fungsi aljabar bentuk akar dan pangkat pecahan.', konteks: 'Submateri: Kombinasi 8 Dalil Turunan Fungsi Aljabar', level: 'L3', skor: 10 },
+      { no: 19, topik: 'Turunan Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menentukan titik singgung, persamaan garis singgung, dan garis normal suatu kurva kubik yang sejajar/tegak lurus terhadap garis lurus tertentu.', konteks: 'Submateri: Garis Singgung Sejajar/Tegak Lurus & Garis Normal', level: 'L3', skor: 10 },
+      { no: 20, topik: 'Turunan Fungsi', bentuk: 'Uraian HOTS', indikator: 'Menentukan persamaan garis singgung, garis normal, titik potong terhadap sumbu koordinat, dan luas segitiga yang dibentuknya.', konteks: 'Submateri: Aplikasi Geometri Garis Singgung & Normal (Luas Segitiga)', level: 'L3', skor: 12 }
     ];
 
     // 2. PAKET SOAL DINAMIS: MODE BELAJAR (PAKET A) VS MODE SIMULASI UAS (PAKET B)
@@ -1383,7 +1668,7 @@
         questions: [
           { no: 1, level: 'L1', prefixHtml: 'Untuk memeriksa kestabilan kejernihan menjelang menit ke-$4$, pengelola menghitung limit fungsi aljabar dengan memfaktorkan pembilang sehingga diperoleh $\\lim_{t \\to 4} \\dfrac{t^2 - 16}{t - 4} = \\lim_{t \\to 4} (t + 4) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Faktorkan pembilang $t^2 - 16 = (t - 4)(t + 4)$, sederhanakan faktor $(t - 4)$, lalu substitusikan $t = 4$ ke $(t + 4)$.' },
           { no: 2, level: 'L2', prefixHtml: 'Agar sistem sensor tidak mendeteksi lonjakan sesaat (fungsi $P(t)$ harus kontinu di $t = 4$), maka nilai parameter $m$ yang harus diatur adalah', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Syarat fungsi kontinu di $t = 4$ adalah $P(4) = \\lim_{t \\to 4} P(t)$, sehingga $3m - 1 = 8$.' },
-          { no: 3, level: 'L2', prefixHtml: 'Setelah pompa filtrasi utama aktif (untuk $t > 3$), kadar oksigen terlarut (dalam satuan skala sensor) dinyatakan oleh $K(t) = \\dfrac{60t + 15}{2t - 6}$. Apabila pompa bekerja terus-menerus dalam jangka waktu sangat lama ($t \\to \\infty$), kadar oksigen akan stabil mendekati nilai batas $\\lim_{t \\to \\infty} K(t) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' (yang menjadi persamaan asimtot datar $y = 30$).', hint: 'Karena derajat pembilang dan penyebut sama ($t^1$), bagi koefisien pangkat tertinggi pembilang dengan penyebut: $\\dfrac{60}{2}$.' },
+          { no: 3, level: 'L2', prefixHtml: 'Setelah pompa filtrasi utama aktif (untuk $t > 3$), kadar oksigen terlarut (dalam satuan skala sensor) dinyatakan oleh $K(t) = \\dfrac{60t + 15}{2t - 6}$. Apabila pompa bekerja terus-menerus dalam jangka waktu sangat lama ($t \\to \\infty$), kadar oksigen akan stabil mendekati nilai batas $\\lim_{t \\to \\infty} K(t) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' (yang sekaligus menjadi nilai asimtot datar fungsi $K(t)$).', hint: 'Karena derajat pembilang dan penyebut sama ($t^1$), bagi koefisien pangkat tertinggi pembilang dengan penyebut: $\\dfrac{60}{2}$.' },
           { no: 4, level: 'L1', prefixHtml: 'Sementara itu, titik kritis lonjakan tak hingga pada kurva $y = K(t) = \\dfrac{60t + 15}{2t - 6}$ terjadi pada asimtot tegak di garis $t =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Asimtot tegak fungsi rasional diperoleh ketika penyebut bernilai nol (dan pembilang tak nol): $2t - 6 = 0$.' },
           { no: 5, level: 'L2', prefixHtml: 'Terakhir, kestabilan gelombang permukaan air pada sudut osilasi sangat kecil $x \\to 0$ (radian) dievaluasi melalui faktor $F = \\lim_{x \\to 0} \\dfrac{\\tan 9x - \\sin 3x}{2x}$. Nilai faktor $F$ tersebut adalah', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Pisahkan pecahan menjadi $\\lim_{x \\to 0} \\dfrac{\\tan 9x}{2x} - \\lim_{x \\to 0} \\dfrac{\\sin 3x}{2x} = \\dfrac{9}{2} - \\dfrac{3}{2}$.' }
         ]
@@ -1394,11 +1679,11 @@
         pointsText: '5 Soal &times; 2 Poin = 10 Poin',
         introHtml: `<p>Sebuah tim riset menguji terbang <em>drone</em> logistik secara vertikal. Ketinggian <em>drone</em> $h(t)$ (dalam meter) pada detik ke-$t$ memenuhi persamaan:</p><div class="bg-white p-3.5 rounded-xl border border-matriks-200/80 text-sm overflow-x-auto shadow-sm">$$h(t) = 2t^3 - 9t^2 + 12t + 5$$</div>`,
         questions: [
-          { no: 6, level: 'L1', prefixHtml: 'Menggunakan dalil-dalil turunan dasar, rumus kecepatan vertikal sesaat $v(t) = h\'(t)$ adalah', placeholder: 'Contoh: 6t^2-18t+12', inputmode: 'text', wideInput: true, suffixHtml: ' <span class="text-xs text-slate-500">(gunakan tanda <code>^</code> untuk pangkat, misal <code>t^2</code>)</span>.', hint: 'Turunkan tiap suku $h(t) = 2t^3 - 9t^2 + 12t + 5$ menggunakan dalil pangkat $\\dfrac{d}{dt}(at^n) = a \\cdot n \\cdot t^{n-1}$.' },
+          { no: 6, level: 'L1', prefixHtml: 'Menggunakan dalil-dalil turunan dasar, rumus kecepatan vertikal sesaat $v(t) = h\'(t)$ adalah', placeholder: 'Contoh: 4t^2-6t+2', inputmode: 'text', wideInput: true, suffixHtml: ' <span class="text-xs text-slate-500">(gunakan tanda <code>^</code> untuk pangkat, misal <code>t^2</code>)</span>.', hint: 'Turunkan tiap suku $h(t) = 2t^3 - 9t^2 + 12t + 5$ menggunakan dalil pangkat $\\dfrac{d}{dt}(at^n) = a \\cdot n \\cdot t^{n-1}$.' },
           { no: 7, level: 'L1', prefixHtml: 'Berdasarkan rumus tersebut, besar kecepatan vertikal <em>drone</em> tepat pada detik ke-$3$ ($t = 3$) adalah $v(3) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' $\\text{m/s}$.', hint: 'Substitusikan $t = 3$ ke fungsi kecepatan $v(t) = 6t^2 - 18t + 12$.' },
           { no: 8, level: 'L2', prefixHtml: 'Pada sistem daya baterai, fungsi pemakaian energi dimodelkan oleh $D(x) = (3x - 5)^3$. Dengan menerapkan dalil aturan rantai untuk mencari $D\'(x)$, laju perubahan energi saat $x = 2$, yakni $D\'(2)$, bernilai', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Gunakan aturan rantai: $D\'(x) = 3(3x - 5)^2 \\cdot \\dfrac{d}{dx}(3x - 5) = 9(3x - 5)^2$, lalu substitusikan $x = 2$.' },
           { no: 9, level: 'L2', prefixHtml: 'Saat <em>drone</em> bermanuver mengikuti jalur parabolik $y = x^2 + 2x - 5$, kamera pemindai diarahkan menyinggung lintasan tepat di titik $Q(1, -2)$. Gradien garis singgung lintasan di titik $Q(1, -2)$ adalah $m_s = y\'(1) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Cari turunan pertama $y\' = 2x + 2$, kemudian substitusikan absis $x = 1$.' },
-          { no: 10, level: 'L2', prefixHtml: 'Untuk keperluan kalibrasi, dipancarkan sinar sensor tegak lurus lintasan sepanjang garis normal di titik $Q(1, -2)$, yang memiliki gradien $m_n =$', placeholder: 'Contoh: -1/4', inputmode: 'text', suffixHtml: ' <span class="text-xs text-slate-500">(boleh ditulis pecahan <code>-1/4</code> atau desimal <code>-0,25</code>)</span>.', hint: 'Garis normal tegak lurus garis singgung sehingga berlaku $m_s \\cdot m_n = -1 \\implies m_n = -\\dfrac{1}{m_s}$.' }
+          { no: 10, level: 'L2', prefixHtml: 'Untuk keperluan kalibrasi, dipancarkan sinar sensor tegak lurus lintasan sepanjang garis normal di titik $Q(1, -2)$, yang memiliki gradien $m_n =$', placeholder: 'Contoh: -1/3', inputmode: 'text', suffixHtml: ' <span class="text-xs text-slate-500">(boleh ditulis pecahan seperti <code>-1/3</code> atau desimal seperti <code>-0,2</code>)</span>.', hint: 'Garis normal tegak lurus garis singgung sehingga berlaku $m_s \\cdot m_n = -1 \\implies m_n = -\\dfrac{1}{m_s}$.' }
         ]
       }
     ];
@@ -1412,7 +1697,7 @@
         questions: [
           { no: 1, level: 'L1', prefixHtml: 'Untuk memeriksa kestabilan suhu menjelang menit ke-$5$, teknisi menghitung limit fungsi aljabar dengan memfaktorkan pembilang sehingga diperoleh $\\lim_{t \\to 5} \\dfrac{t^2 - 25}{t - 5} = \\lim_{t \\to 5} (t + 5) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Faktorkan $t^2 - 25 = (t - 5)(t + 5)$.' },
           { no: 2, level: 'L2', prefixHtml: 'Agar sensor suhu tidak memicu alarm lonjakan sesaat (fungsi $S(t)$ harus kontinu di $t = 5$), maka nilai parameter $k$ yang harus diatur adalah', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Gunakan syarat kontinu $S(5) = \\lim_{t \\to 5} S(t)$.' },
-          { no: 3, level: 'L2', prefixHtml: 'Setelah unit <em>chiller</em> utama aktif (untuk $t > 4$), laju aliran fluida pendingin (dalam satuan skala sensor) dinyatakan oleh $Q(t) = \\dfrac{48t + 20}{3t - 12}$. Apabila sistem bekerja terus-menerus dalam jangka waktu sangat lama ($t \\to \\infty$), laju aliran stabil mendekati nilai batas $\\lim_{t \\to \\infty} Q(t) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' (yang menjadi persamaan asimtot datar $y = 16$).', hint: 'Bagi koefisien pangkat tertinggi pembilang dengan penyebut.' },
+          { no: 3, level: 'L2', prefixHtml: 'Setelah unit <em>chiller</em> utama aktif (untuk $t > 4$), laju aliran fluida pendingin (dalam satuan skala sensor) dinyatakan oleh $Q(t) = \\dfrac{48t + 20}{3t - 12}$. Apabila sistem bekerja terus-menerus dalam jangka waktu sangat lama ($t \\to \\infty$), laju aliran stabil mendekati nilai batas $\\lim_{t \\to \\infty} Q(t) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' (yang sekaligus menjadi nilai asimtot datar fungsi $Q(t)$).', hint: 'Bagi koefisien pangkat tertinggi pembilang dengan penyebut.' },
           { no: 4, level: 'L1', prefixHtml: 'Sementara itu, titik kritis lonjakan tak hingga pada kurva $y = Q(t) = \\dfrac{48t + 20}{3t - 12}$ terjadi pada asimtot tegak di garis $t =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Cari pembuat nol penyebut $3t - 12 = 0$.' },
           { no: 5, level: 'L2', prefixHtml: 'Terakhir, kestabilan getaran kipas pada sudut simpangan sangat kecil $x \\to 0$ (radian) dievaluasi melalui faktor $G = \\lim_{x \\to 0} \\dfrac{\\sin 10x + \\tan 5x}{3x}$. Nilai faktor $G$ tersebut adalah', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Pisahkan menjadi $\\frac{10}{3} + \\frac{5}{3}$.' }
         ]
@@ -1423,11 +1708,11 @@
         pointsText: '5 Soal &times; 2 Poin = 10 Poin',
         introHtml: `<p>Tim klub sains sekolah menguji peluncuran roket air secara vertikal. Ketinggian roket $s(t)$ (dalam meter) pada detik ke-$t$ memenuhi persamaan:</p><div class="bg-white p-3.5 rounded-xl border border-matriks-200/80 text-sm overflow-x-auto shadow-sm">$$s(t) = t^3 - 6t^2 + 15t + 4$$</div>`,
         questions: [
-          { no: 6, level: 'L1', prefixHtml: 'Menggunakan dalil-dalil turunan dasar, rumus kecepatan vertikal sesaat $v(t) = s\'(t)$ adalah', placeholder: 'Contoh: 3t^2-12t+15', inputmode: 'text', wideInput: true, suffixHtml: ' <span class="text-xs text-slate-500">(gunakan tanda <code>^</code> untuk pangkat, misal <code>t^2</code>)</span>.', hint: 'Turunkan tiap suku $s(t)$ dengan dalil pangkat.' },
+          { no: 6, level: 'L1', prefixHtml: 'Menggunakan dalil-dalil turunan dasar, rumus kecepatan vertikal sesaat $v(t) = s\'(t)$ adalah', placeholder: 'Contoh: 4t^2-6t+2', inputmode: 'text', wideInput: true, suffixHtml: ' <span class="text-xs text-slate-500">(gunakan tanda <code>^</code> untuk pangkat, misal <code>t^2</code>)</span>.', hint: 'Turunkan tiap suku $s(t)$ dengan dalil pangkat.' },
           { no: 7, level: 'L1', prefixHtml: 'Berdasarkan rumus tersebut, besar kecepatan vertikal roket tepat pada detik ke-$2$ ($t = 2$) adalah $v(2) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: ' $\\text{m/s}$.', hint: 'Substitusikan $t = 2$ ke $v(t)$.' },
           { no: 8, level: 'L2', prefixHtml: 'Pada tabung peluncur, tekanan udara dimodelkan oleh $P(x) = (2x - 3)^4$. Dengan menerapkan dalil aturan rantai untuk mencari $P\'(x)$, laju perubahan tekanan saat $x = 2$, yakni $P\'(2)$, bernilai', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Gunakan aturan rantai pada $(2x - 3)^4$.' },
           { no: 9, level: 'L2', prefixHtml: 'Saat roket meluncur mengikuti lintasan parabolik $y = x^2 - 4x + 7$, kamera pelacak diarahkan menyinggung lintasan tepat di titik $R(3, 4)$. Gradien garis singgung lintasan di titik $R(3, 4)$ adalah $m_s = y\'(3) =$', placeholder: 'Ketik angka', inputmode: 'numeric', suffixHtml: '.', hint: 'Hitung $y\'(3)$ dari $y\' = 2x - 4$.' },
-          { no: 10, level: 'L2', prefixHtml: 'Untuk keperluan kalibrasi, dipancarkan sinar laser tegak lurus lintasan sepanjang garis normal di titik $R(3, 4)$, yang memiliki gradien $m_n =$', placeholder: 'Contoh: -1/2', inputmode: 'text', suffixHtml: ' <span class="text-xs text-slate-500">(boleh ditulis pecahan <code>-1/2</code> atau desimal <code>-0,5</code>)</span>.', hint: 'Gunakan hubungan $m_s \\cdot m_n = -1$.' }
+          { no: 10, level: 'L2', prefixHtml: 'Untuk keperluan kalibrasi, dipancarkan sinar laser tegak lurus lintasan sepanjang garis normal di titik $R(3, 4)$, yang memiliki gradien $m_n =$', placeholder: 'Contoh: -1/3', inputmode: 'text', suffixHtml: ' <span class="text-xs text-slate-500">(boleh ditulis pecahan seperti <code>-1/3</code> atau desimal seperti <code>-0,2</code>)</span>.', hint: 'Gunakan hubungan $m_s \\cdot m_n = -1$.' }
         ]
       }
     ];
@@ -1870,6 +2155,7 @@
         .replace(/[\u2212\u2013\u2014]/g, '-')
         .replace(/\u00b2/g, '^2')
         .replace(/\u00b3/g, '^3')
+        .replace(/\*/g, '')
         .replace(/,/g, '.')
         .replace(/\.(?=\d{3}(?:\D|$))/g, '')
         .replace(/\s+/g, '')
@@ -2001,6 +2287,9 @@
 
     function navigateLMS(viewId) {
       if (!VIEW_METADATA[viewId]) viewId = 'dashboard';
+      if (viewId === 'rumus' && appState.student.mode === 'simulasi') {
+        viewId = 'dashboard';
+      }
       appState.activeView = viewId;
       saveStateToStorage();
       closeMobileSidebar();
@@ -2016,12 +2305,25 @@
       // Highlight active sidebar button
       document.querySelectorAll('.lms-nav-item').forEach((btn) => {
         const isCurrent = btn.getAttribute('data-lms-view') === viewId;
+        const belajarOnly = btn.classList.contains('belajar-only') ? ' belajar-only' : '';
+        const hiddenSim = btn.classList.contains('belajar-only') && appState.student.mode === 'simulasi' ? ' hidden' : '';
         if (isCurrent) {
-          btn.className = 'lms-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left bg-brand-600 text-white shadow-sm';
+          btn.className = `lms-nav-item${belajarOnly}${hiddenSim} w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left bg-brand-600 text-white shadow-sm`;
         } else {
-          btn.className = 'lms-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition text-left text-slate-300 hover:bg-sidebar-800 hover:text-white';
+          btn.className = `lms-nav-item${belajarOnly}${hiddenSim} w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition text-left text-slate-300 hover:bg-sidebar-800 hover:text-white`;
         }
       });
+
+      // Show/hide Quick Question Navigator (1-20) on practice views
+      const quickNav = document.getElementById('quickQuestionNavigator');
+      if (quickNav) {
+        if (viewId === 'bagian1' || viewId === 'bagian2' || viewId === 'bagian3') {
+          quickNav.classList.remove('hidden');
+          renderQuickQuestionNavigator();
+        } else {
+          quickNav.classList.add('hidden');
+        }
+      }
 
       // Update Topbar title & subtitle
       const meta = VIEW_METADATA[viewId];
@@ -2113,12 +2415,66 @@
       if (dashB1Desc) dashB1Desc.innerHTML = activeSet.dashB1Desc;
       if (dashB3Desc) dashB3Desc.innerHTML = activeSet.dashB3Desc;
 
-      // Show/hide hints depending on mode
+      // Show/hide hints & cheat sheet depending on mode
       const isSimulasi = appState.student.mode === 'simulasi';
-      document.querySelectorAll('.hint-btn').forEach((btn) => {
-        if (isSimulasi) btn.classList.add('hidden');
-        else btn.classList.remove('hidden');
+      document.querySelectorAll('.hint-btn, .belajar-only').forEach((el) => {
+        if (isSimulasi) el.classList.add('hidden');
+        else el.classList.remove('hidden');
       });
+
+      renderQuickQuestionNavigator();
+    }
+
+    function isQuestionAnswered(no) {
+      if (no >= 1 && no <= 10) {
+        return (appState.answers.bagian1[no] || '').trim() !== '';
+      }
+      if (no >= 11 && no <= 15) {
+        return (appState.answers.bagian2[no] || '').trim() !== '';
+      }
+      const q = getActiveBagian3().find((item) => item.no === no);
+      if (!q) return false;
+      return q.subQuestions.some((sub) => (appState.answers.bagian3Text[`${no}_${sub.id}`] || '').trim() !== '');
+    }
+
+    function renderQuickQuestionNavigator() {
+      const container = document.getElementById('quickNavButtons');
+      const modeBadge = document.getElementById('quickNavModeBadge');
+      if (!container) return;
+      if (modeBadge) {
+        modeBadge.textContent = appState.student.mode === 'simulasi' ? 'Paket Simulasi UAS' : 'Paket Latihan';
+      }
+      let html = '';
+      for (let i = 1; i <= 20; i++) {
+        const answered = isQuestionAnswered(i);
+        const sectionView = i <= 10 ? 'bagian1' : i <= 15 ? 'bagian2' : 'bagian3';
+        const isCurrentSec = appState.activeView === sectionView;
+        const baseColor = answered
+          ? 'bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700'
+          : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+        const ringCls = isCurrentSec ? ' ring-1 ring-brand-500/50' : ' opacity-85';
+        html += `<button type="button" onclick="jumpToQuestion(${i})" class="w-8 h-8 rounded-lg border font-mono text-xs font-bold transition flex items-center justify-center ${baseColor}${ringCls}" title="Ke Soal Nomor ${i} (${answered ? 'Terjawab' : 'Kosong'})">${i}</button>`;
+        if (i === 10 || i === 15) {
+          html += `<span class="mx-0.5 text-slate-300 select-none">|</span>`;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    function jumpToQuestion(no) {
+      const targetView = no <= 10 ? 'bagian1' : no <= 15 ? 'bagian2' : 'bagian3';
+      closeSubmitConfirmModal();
+      if (appState.activeView !== targetView) {
+        navigateLMS(targetView);
+      }
+      setTimeout(() => {
+        const card = document.getElementById(`q-card-${no}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('ring-2', 'ring-brand-500');
+          setTimeout(() => card.classList.remove('ring-2', 'ring-brand-500'), 1400);
+        }
+      }, 80);
     }
 
     // 9. SIMULATION TIMER (120 MINUTES)
@@ -2455,7 +2811,7 @@
           const savedVal = escapeHtml(appState.answers.bagian1[q.no] || '');
           const extraWidth = q.wideInput ? ' !max-w-[14rem]' : '';
           return `
-            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
+            <div id="q-card-${q.no}" class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-2.5 transition">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-md ${qBadgeCls} border text-xs font-mono font-bold">
                   Nomor ${q.no} &bull; ${q.level} &bull; 2 Poin
@@ -2535,7 +2891,7 @@
       qContainer.innerHTML = questions.map((q) => {
         const currentVal = appState.answers.bagian2[q.no] || '';
         return `
-          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3.5 shadow-sm">
+          <div id="q-card-${q.no}" class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3.5 shadow-sm transition">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-1 rounded-lg bg-brand-700 text-white font-mono text-xs font-bold tabular-nums">Nomor ${q.no}</span>
@@ -2600,7 +2956,7 @@
     function renderBagian3Essays() {
       const container = document.getElementById('essayQuestionsContainer');
       container.innerHTML = getActiveBagian3().map((q) => `
-        <div class="p-4 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-4 shadow-sm">
+        <div id="q-card-${q.no}" class="p-4 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-4 shadow-sm transition">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-lg bg-brand-700 text-white font-mono text-xs font-bold tabular-nums">Nomor ${q.no}</span>
@@ -2777,7 +3133,222 @@
       }
     }
 
-    // 14. SUBMIT & RENDER EVALUATION RESULTS
+    // 14. SUBMIT CONFIRMATION MODAL, RESET SESSION, & TEACHER RECAP DASHBOARD
+    function openSubmitConfirmModal() {
+      if (!hasValidStudentIdentity()) {
+        showLoginScreen();
+        return;
+      }
+      const counts = getAnsweredBreakdown();
+      const unanswered = [];
+      for (let i = 1; i <= 20; i++) {
+        if (!isQuestionAnswered(i)) unanswered.push(i);
+      }
+      const statsEl = document.getElementById('submitModalStats');
+      const unansEl = document.getElementById('submitModalUnanswered');
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span>Progres Terjawab: <strong class="font-mono text-brand-800">${counts.total} / 20 Soal</strong></span>
+            <span class="font-mono text-xs text-slate-600">Bag I: ${counts.b1}/10 &bull; Bag II: ${counts.b2}/5 &bull; Bag III: ${counts.b3}/5</span>
+          </div>
+        `;
+      }
+      if (unansEl) {
+        if (unanswered.length > 0) {
+          const pills = unanswered
+            .map((no) => `<button type="button" onclick="jumpToQuestion(${no})" class="px-2 py-0.5 rounded bg-white border border-amber-300 font-mono font-bold text-amber-900 hover:bg-amber-100">No. ${no}</button>`)
+            .join(' ');
+          unansEl.innerHTML = `
+            <div class="font-bold">Perhatian: Masih ada ${unanswered.length} soal belum dijawab!</div>
+            <div class="flex flex-wrap gap-1.5">${pills}</div>
+            <div class="text-[11px] text-amber-900/90">Klik nomor di atas untuk langsung melompat ke soal yang kosong, atau tetap kumpulkan sekarang.</div>
+          `;
+          unansEl.classList.remove('hidden');
+        } else {
+          unansEl.classList.add('hidden');
+        }
+      }
+      const modal = document.getElementById('submitConfirmModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSubmitConfirmModal() {
+      const modal = document.getElementById('submitConfirmModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmSubmitAndOpenResults() {
+      closeSubmitConfirmModal();
+      submitAndOpenResults();
+    }
+
+    function resetCurrentSession() {
+      const modeName = appState.student.mode === 'simulasi' ? 'Simulasi UAS (120 Menit)' : 'Mode Belajar';
+      const ok = confirm(`Yakin ingin mengulang ${modeName} dari awal? Semua jawaban pada sesi ini akan dikosongkan.`);
+      if (!ok) return;
+      appState.isSubmitted = false;
+      appState.student.completedAt = null;
+      appState.student.startedAt = new Date().toISOString();
+      appState.answers = { bagian1: {}, bagian2: {}, bagian3Text: {}, bagian3Rubric: {} };
+      if (appState.student.mode === 'simulasi') {
+        appState.timer.remainingSeconds = EXAM_DURATION_SECONDS;
+        appState.timer.targetEndTime = Date.now() + EXAM_DURATION_SECONDS * 1000;
+      }
+      saveStateToStorage();
+      renderBagian1Stories();
+      renderBagian2Matching();
+      renderBagian3Essays();
+      updateLMSChromeUI();
+      navigateLMS('bagian1');
+      startOrResumeSimulationTimer();
+      syncSubmissionToSupabase(true);
+    }
+
+    let teacherRecapRows = [];
+    let teacherUnlocked = false;
+
+    function openTeacherRecapModal() {
+      closeMobileSidebar();
+      const modal = document.getElementById('teacherRecapModal');
+      if (modal) modal.classList.remove('hidden');
+      if (teacherUnlocked) {
+        document.getElementById('teacherPinGate').classList.add('hidden');
+        document.getElementById('teacherDashboardBody').classList.remove('hidden');
+        loadTeacherRecapData();
+      } else {
+        document.getElementById('teacherPinGate').classList.remove('hidden');
+        document.getElementById('teacherDashboardBody').classList.add('hidden');
+        document.getElementById('teacherPinError').classList.add('hidden');
+        const pinInput = document.getElementById('inputTeacherPin');
+        if (pinInput) { pinInput.value = ''; pinInput.focus(); }
+      }
+    }
+
+    function closeTeacherRecapModal() {
+      const modal = document.getElementById('teacherRecapModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleTeacherPinSubmit(event) {
+      event.preventDefault();
+      const pinVal = (document.getElementById('inputTeacherPin')?.value || '').trim();
+      if (pinVal === TEACHER_PIN) {
+        teacherUnlocked = true;
+        document.getElementById('teacherPinGate').classList.add('hidden');
+        document.getElementById('teacherDashboardBody').classList.remove('hidden');
+        loadTeacherRecapData();
+      } else {
+        document.getElementById('teacherPinError').classList.remove('hidden');
+      }
+    }
+
+    async function loadTeacherRecapData() {
+      const infoEl = document.getElementById('teacherStatusInfo');
+      if (infoEl) infoEl.textContent = 'Memuat data dari Supabase...';
+      try {
+        const baseRest = SUPABASE_CONFIG.restUrl.replace(/\/+$/, '');
+        const endpoint = `${baseRest}/${SUPABASE_CONFIG.table}?select=*&order=kelas.asc,no_absen.asc,updated_at.desc`;
+        const res = await fetch(endpoint, {
+          headers: {
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        teacherRecapRows = await res.json();
+        if (infoEl) infoEl.textContent = `Berhasil memuat ${teacherRecapRows.length} baris sesi latihan dari Supabase.`;
+        renderTeacherRecapTable();
+      } catch (err) {
+        if (infoEl) infoEl.textContent = 'Gagal memuat data dari Supabase. Pastikan internet aktif dan tabel hasil_latihan_uas_xii sudah dibuat.';
+      }
+    }
+
+    function getFilteredTeacherRows() {
+      const k = document.getElementById('teacherFilterKelas')?.value || 'ALL';
+      const m = document.getElementById('teacherFilterMode')?.value || 'ALL';
+      const s = document.getElementById('teacherFilterStatus')?.value || 'ALL';
+      return teacherRecapRows.filter((r) => {
+        if (k !== 'ALL' && r.kelas !== k) return false;
+        if (m !== 'ALL' && r.mode_latihan !== m) return false;
+        if (s === 'submitted' && !r.is_submitted) return false;
+        if (s === 'draft' && r.is_submitted) return false;
+        return true;
+      });
+    }
+
+    function renderTeacherRecapTable() {
+      const rows = getFilteredTeacherRows();
+      const summaryEl = document.getElementById('teacherSummaryCards');
+      const tbody = document.getElementById('teacherRecapTableBody');
+      const n = rows.length;
+      const avg = (key) => n ? (rows.reduce((a, r) => a + (Number(r[key]) || 0), 0) / n).toFixed(1) : '0.0';
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] font-bold text-slate-500">Total Sesi</div><div class="text-xl font-mono font-extrabold text-slate-900">${n}</div></div>
+          <div class="p-3 rounded-xl bg-brand-50 border border-brand-200"><div class="text-[11px] font-bold text-brand-800">Rata-rata Total</div><div class="text-xl font-mono font-extrabold text-brand-900">${avg('total_skor')}<span class="text-xs font-semibold">/100</span></div></div>
+          <div class="p-3 rounded-xl bg-poli-50 border border-poli-200"><div class="text-[11px] font-bold text-poli-800">Rata-rata Limit</div><div class="text-xl font-mono font-extrabold text-poli-900">${avg('skor_limit')}<span class="text-xs font-semibold">/50</span></div></div>
+          <div class="p-3 rounded-xl bg-matriks-50 border border-matriks-200"><div class="text-[11px] font-bold text-matriks-800">Rata-rata Turunan</div><div class="text-xl font-mono font-extrabold text-matriks-900">${avg('skor_turunan')}<span class="text-xs font-semibold">/50</span></div></div>
+        `;
+      }
+
+      if (tbody) {
+        if (n === 0) {
+          tbody.innerHTML = `<tr><td colspan="12" class="py-6 text-center text-slate-500">Belum ada data siswa yang sesuai filter.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map((r) => {
+          const updated = r.updated_at ? new Date(r.updated_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+          const statusBadge = r.is_submitted
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">Selesai</span>'
+            : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Proses</span>';
+          const modeLabel = r.mode_latihan === 'simulasi' ? 'Simulasi' : 'Belajar';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2 px-3 font-mono font-bold">${r.no_absen || '-'}</td>
+              <td class="py-2 px-3 font-semibold text-slate-900">${escapeHtml(r.nama_lengkap || '-')}</td>
+              <td class="py-2 px-3 font-mono font-bold">${escapeHtml(r.kelas || '-')}</td>
+              <td class="py-2 px-3">${modeLabel}</td>
+              <td class="py-2 px-3">${statusBadge}</td>
+              <td class="py-2 px-3 text-center font-mono">${r.skor_bagian_1 ?? 0}</td>
+              <td class="py-2 px-3 text-center font-mono">${r.skor_bagian_2 ?? 0}</td>
+              <td class="py-2 px-3 text-center font-mono">${r.skor_bagian_3 ?? 0}</td>
+              <td class="py-2 px-3 text-center font-mono font-bold text-poli-900">${r.skor_limit ?? 0}</td>
+              <td class="py-2 px-3 text-center font-mono font-bold text-matriks-900">${r.skor_turunan ?? 0}</td>
+              <td class="py-2 px-3 text-center font-mono font-extrabold text-slate-950">${r.total_skor ?? 0}</td>
+              <td class="py-2 px-3 text-slate-500 whitespace-nowrap">${updated}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function downloadTeacherCsv() {
+      const rows = getFilteredTeacherRows();
+      const headers = ['No_Absen', 'Nama', 'Kelas', 'Mode', 'Status', 'Skor_Bag1', 'Skor_Bag2', 'Skor_Bag3', 'Skor_Limit', 'Skor_Turunan', 'Total_Skor', 'Session_ID', 'Updated_At'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csvLines = [headers.join(',')].concat(
+        rows.map((r) => [
+          r.no_absen, r.nama_lengkap, r.kelas, r.mode_latihan,
+          r.is_submitted ? 'Selesai' : 'Proses',
+          r.skor_bagian_1, r.skor_bagian_2, r.skor_bagian_3,
+          r.skor_limit, r.skor_turunan, r.total_skor,
+          r.session_id, r.updated_at
+        ].map(esc).join(','))
+      );
+      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rekap_uas_matematika_xii_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // 14B. SUBMIT & RENDER EVALUATION RESULTS
     function submitAndOpenResults() {
       if (!hasValidStudentIdentity()) {
         showLoginScreen();
