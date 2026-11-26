@@ -1578,11 +1578,24 @@
                 <th class="py-2.5 px-3 text-center">Turunan</th>
                 <th class="py-2.5 px-3 text-center">Total</th>
                 <th class="py-2.5 px-3">Update</th>
+                <th class="py-2.5 px-3 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody id="teacherRecapTableBody" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- Teacher Student Detail View -->
+      <div id="teacherDetailView" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-slate-50/50">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+          <button type="button" onclick="closeTeacherStudentDetail()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" /></svg>
+            <span>Kembali ke Daftar Rekap</span>
+          </button>
+          <span id="teacherDetailSessionBadge" class="text-[11px] font-mono font-bold text-slate-500"></span>
+        </div>
+        <div id="teacherDetailContent" class="space-y-5"></div>
       </div>
     </div>
   </div>
@@ -3212,6 +3225,7 @@
       closeMobileSidebar();
       const modal = document.getElementById('teacherRecapModal');
       if (modal) modal.classList.remove('hidden');
+      document.getElementById('teacherDetailView')?.classList.add('hidden');
       if (teacherUnlocked) {
         document.getElementById('teacherPinGate').classList.add('hidden');
         document.getElementById('teacherDashboardBody').classList.remove('hidden');
@@ -3295,7 +3309,7 @@
 
       if (tbody) {
         if (n === 0) {
-          tbody.innerHTML = `<tr><td colspan="12" class="py-6 text-center text-slate-500">Belum ada data siswa yang sesuai filter.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="13" class="py-6 text-center text-slate-500">Belum ada data siswa yang sesuai filter.</td></tr>`;
           return;
         }
         tbody.innerHTML = rows.map((r) => {
@@ -3304,6 +3318,7 @@
             ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">Selesai</span>'
             : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Proses</span>';
           const modeLabel = r.mode_latihan === 'simulasi' ? 'Simulasi' : 'Belajar';
+          const safeSessionId = escapeHtml(r.session_id || '');
           return `
             <tr class="hover:bg-slate-50">
               <td class="py-2 px-3 font-mono font-bold">${r.no_absen || '-'}</td>
@@ -3318,10 +3333,179 @@
               <td class="py-2 px-3 text-center font-mono font-bold text-matriks-900">${r.skor_turunan ?? 0}</td>
               <td class="py-2 px-3 text-center font-mono font-extrabold text-slate-950">${r.total_skor ?? 0}</td>
               <td class="py-2 px-3 text-slate-500 whitespace-nowrap">${updated}</td>
+              <td class="py-2 px-3 text-center">
+                <button type="button" onclick="openTeacherStudentDetail('${safeSessionId}')" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-600 text-brand-800 hover:text-white border border-brand-200 font-bold text-[11px] transition">
+                  Detail
+                </button>
+              </td>
             </tr>
           `;
         }).join('');
       }
+    }
+
+    function openTeacherStudentDetail(sessionId) {
+      const row = teacherRecapRows.find((r) => r.session_id === sessionId);
+      if (!row) return;
+
+      const modeKey = row.mode_latihan === 'simulasi' ? 'simulasi' : 'belajar';
+      const qSet = QUESTION_SETS[modeKey];
+      const b1Ans = row.jawaban_bagian_1 || {};
+      const b2Ans = row.jawaban_bagian_2 || {};
+      const b3Text = row.jawaban_bagian_3_teks || {};
+      const b3Rubric = row.jawaban_bagian_3_rubrik || {};
+
+      const updated = row.updated_at ? new Date(row.updated_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
+      const statusBadge = row.is_submitted
+        ? '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-bold text-xs">Sudah Kumpul</span>'
+        : '<span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold text-xs">Sedang Mengerjakan</span>';
+
+      // Bagian I rows
+      const b1RowsHtml = qSet.bagian1Questions.map((q) => {
+        const raw = b1Ans[q.no] ?? b1Ans[String(q.no)] ?? '';
+        const norm = normalizeAnswer(raw);
+        const ok = Boolean(norm) && q.acceptedAnswers.some((a) => normalizeAnswer(a) === norm);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 text-center font-mono font-bold">${q.no}</td>
+            <td class="py-2 px-3">${q.topik}</td>
+            <td class="py-2 px-3 font-mono font-bold text-slate-900">${raw ? escapeHtml(raw) : '<em class="text-slate-400 font-sans font-normal">Kosong</em>'}</td>
+            <td class="py-2 px-3 font-mono text-emerald-800 font-bold">${escapeHtml(q.displayAnswer)}</td>
+            <td class="py-2 px-3 text-center">
+              <span class="px-2 py-0.5 rounded font-bold ${ok ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-900'}">${ok ? 'Benar (+2)' : 'Salah (0)'}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Bagian II rows
+      const b2RowsHtml = qSet.bagian2Questions.map((q) => {
+        const raw = String(b2Ans[q.no] ?? b2Ans[String(q.no)] ?? '').trim().toUpperCase();
+        const ok = raw === q.correctOption;
+        const chosenOpt = qSet.bagian2Options.find((o) => o.code === raw);
+        const correctOpt = qSet.bagian2Options.find((o) => o.code === q.correctOption);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 text-center font-mono font-bold">${q.no}</td>
+            <td class="py-2 px-3">${q.topik}</td>
+            <td class="py-2 px-3 font-mono font-bold text-slate-900">${raw ? `${raw} (${chosenOpt ? chosenOpt.labelLatex : ''})` : '<em class="text-slate-400 font-sans font-normal">Kosong</em>'}</td>
+            <td class="py-2 px-3 font-mono font-bold text-emerald-800">${q.correctOption} (${correctOpt ? correctOpt.labelLatex : ''})</td>
+            <td class="py-2 px-3 text-center">
+              <span class="px-2 py-0.5 rounded font-bold ${ok ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-900'}">${ok ? 'Benar (+4)' : 'Salah (0)'}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Bagian III cards
+      const b3CardsHtml = qSet.bagian3Questions.map((q) => {
+        const earned = q.rubricItems.reduce((acc, r) => acc + (b3Rubric[r.id] ? r.points : 0), 0);
+        const subHtml = q.subQuestions.map((sub) => {
+          const val = String(b3Text[`${q.no}_${sub.id}`] || '').trim();
+          return `
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+              <div class="font-bold text-slate-700 mb-1">Sub-soal (${sub.id}):</div>
+              <div class="whitespace-pre-line text-slate-900">${val ? escapeHtml(val) : '<em class="text-slate-400">Tidak diisi</em>'}</div>
+            </div>
+          `;
+        }).join('');
+        const rubricHtml = q.rubricItems.map((r) => {
+          const checked = Boolean(b3Rubric[r.id]);
+          return `
+            <div class="flex items-start gap-2 text-xs ${checked ? 'text-emerald-900' : 'text-slate-500'}">
+              <span class="font-mono font-bold shrink-0">${checked ? '[✓]' : '[ ]'}</span>
+              <span class="flex-1">${r.text}</span>
+              <span class="font-mono font-bold shrink-0">${checked ? `+${r.points}` : '0'}/${r.points}</span>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">No. ${q.no} &bull; ${q.title} <span class="font-normal text-slate-500">(${q.topik})</span></div>
+              <span class="px-2.5 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-900 font-mono text-xs font-bold">${earned} / ${q.skor} pt</span>
+            </div>
+            <div class="space-y-2">${subHtml}</div>
+            <div class="pt-2 border-t border-slate-100 space-y-1">
+              <div class="text-[11px] font-extrabold text-slate-700">Centang Rubrik Mandiri Siswa:</div>
+              ${rubricHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('teacherDetailSessionBadge').textContent = `ID Sesi: ${row.session_id || '-'}`;
+      const contentEl = document.getElementById('teacherDetailContent');
+      contentEl.innerHTML = `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(row.nama_lengkap || '-')}</h4>
+              <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-900 font-mono text-xs font-bold">${escapeHtml(row.kelas || '-')} &bull; Absen ${row.no_absen || '-'}</span>
+              ${statusBadge}
+            </div>
+            <div class="text-xs text-slate-600">
+              Mode: <strong>${qSet.label}</strong> &bull; Update terakhir: <strong>${updated}</strong>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold">Bag I: ${row.skor_bagian_1 ?? 0}/20</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold">Bag II: ${row.skor_bagian_2 ?? 0}/20</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold">Bag III: ${row.skor_bagian_3 ?? 0}/60</span>
+            <span class="px-3 py-1 rounded-lg bg-sidebar-950 text-white font-extrabold">Total: ${row.total_skor ?? 0}/100</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h5 class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Bagian I — Isian Singkat LKPD (No. 1–10)</h5>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 font-extrabold text-slate-700">
+                  <th class="py-2 px-3 text-center w-12">No</th>
+                  <th class="py-2 px-3">Topik</th>
+                  <th class="py-2 px-3">Jawaban Siswa</th>
+                  <th class="py-2 px-3">Kunci</th>
+                  <th class="py-2 px-3 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">${b1RowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h5 class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Bagian II — Menjodohkan (No. 11–15)</h5>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 font-extrabold text-slate-700">
+                  <th class="py-2 px-3 text-center w-12">No</th>
+                  <th class="py-2 px-3">Topik</th>
+                  <th class="py-2 px-3">Pilihan Siswa</th>
+                  <th class="py-2 px-3">Kunci</th>
+                  <th class="py-2 px-3 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">${b2RowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h5 class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Bagian III — Jawaban Uraian HOTS &amp; Rubrik Mandiri (No. 16–20)</h5>
+          ${b3CardsHtml}
+        </div>
+      `;
+
+      document.getElementById('teacherDashboardBody').classList.add('hidden');
+      document.getElementById('teacherDetailView').classList.remove('hidden');
+      triggerMathRender(contentEl);
+    }
+
+    function closeTeacherStudentDetail() {
+      document.getElementById('teacherDetailView').classList.add('hidden');
+      document.getElementById('teacherDashboardBody').classList.remove('hidden');
     }
 
     function downloadTeacherCsv() {
